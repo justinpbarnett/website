@@ -1,188 +1,317 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Justin Barnett Resume</title>
-    <meta
-      name="description"
-      content="Resume for Justin Barnett, a Principal AI Engineer who also works across full-stack software, Unity, XR, and developer tooling."
-    />
-    <link rel="canonical" href="https://www.justinpbarnett.com/resume.html" />
-    <meta property="og:title" content="Justin Barnett Resume" />
-    <meta property="og:description" content="Resume for Justin Barnett, a Principal AI Engineer who also works across full-stack software, Unity, XR, and developer tooling." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.justinpbarnett.com/resume.html" />
-    <meta property="og:image" content="https://www.justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
-    <meta property="og:logo" content="https://www.justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
-    <meta property="og:image:width" content="600" />
-    <meta property="og:image:height" content="600" />
-    <meta property="og:image:alt" content="Justin Barnett headshot" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Justin Barnett Resume" />
-    <meta name="twitter:description" content="Resume for Justin Barnett, a Principal AI Engineer who also works across full-stack software, Unity, XR, and developer tooling." />
-    <meta name="twitter:image" content="https://www.justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
-    <style>
-      @page { size: Letter; margin: 0.45in; }
-      * { box-sizing: border-box; }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin Barnett | Senior Software Engineer &amp; Consultant</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.32in 0.48in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 8.9pt;
+      line-height: 1.29;
+      color: #374151;
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 7.54in;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #1e3a5f;
+      margin-bottom: 7px;
+    }
+
+    .header-left h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 2px;
+    }
+
+    .header-left .subtitle {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #1e3a5f;
+      letter-spacing: -0.01em;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 8.25pt;
+      line-height: 1.32;
+      color: #4b5563;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-right a {
+      color: #4b5563;
+      text-decoration: none;
+    }
+
+    /* Section headings */
+    section {
+      margin-bottom: 5.5px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1e3a5f;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 1.5px;
+      margin-bottom: 3px;
+    }
+
+    /* Summary */
+    .summary p {
+      font-size: 8.85pt;
+      line-height: 1.3;
+      color: #374151;
+    }
+
+    /* Experience */
+    .role {
+      margin-bottom: 4.5px;
+      break-inside: avoid;
+    }
+
+    .role:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 1.5px;
+    }
+
+    .role-title-group {
+      font-size: 9.15pt;
+      color: #111827;
+    }
+
+    .role-company {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .role-title {
+      font-weight: 500;
+      font-style: italic;
+      color: #1f2937;
+    }
+
+    .role-meta {
+      font-size: 8.3pt;
+      color: #4b5563;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    ul.bullets {
+      list-style-type: disc;
+      padding-left: 14px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.5px;
+      font-size: 8.65pt;
+      line-height: 1.27;
+      color: #374151;
+    }
+
+    ul.bullets li::marker {
+      color: #1e3a5f;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skills-list li {
+      font-size: 8.6pt;
+      line-height: 1.27;
+      margin-bottom: 1.5px;
+      color: #374151;
+    }
+
+    .skills-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Education & Communication */
+    .edu-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .edu-list li {
+      font-size: 8.6pt;
+      line-height: 1.27;
+      margin-bottom: 1.5px;
+      color: #374151;
+    }
+
+    .edu-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    @media screen {
       body {
-        margin: 0;
-        color: #111;
-        background: #fff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 9.8px;
-        line-height: 1.27;
+        background: #f3f4f6;
+        padding: 24px 0;
       }
-      h1, h2, h3, p, ul { margin: 0; }
-      h1 { font-size: 21px; letter-spacing: 0.3px; }
-      h2 {
-        margin: 8.5px 0 3px;
-        padding-bottom: 1px;
-        border-bottom: 1px solid #222;
-        font-size: 10.5px;
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
+      .page {
+        background: #ffffff;
+        padding: 0.32in 0.48in;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       }
-      h3 { font-size: 10px; }
-      ul { padding-left: 14px; }
-      li { margin-bottom: 2px; }
-      .page { max-width: 7.6in; margin: 0 auto; }
-      .header {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        align-items: flex-start;
-        border-bottom: 2px solid #111;
-        padding-bottom: 6px;
-        margin-bottom: 7px;
-      }
-      .title { font-size: 11px; margin-top: 2px; }
-      .contact { text-align: right; font-size: 8.8px; line-height: 1.35; white-space: nowrap; }
-      .summary { font-size: 9.6px; }
-      .item { margin-bottom: 5px; }
-      .item-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        align-items: baseline;
-      }
-      .meta { color: #333; font-size: 8.8px; white-space: nowrap; }
-      .role { font-style: italic; margin: 1px 0 2px; }
-      .skills { columns: 2; column-gap: 28px; }
-      .skills li { break-inside: avoid; }
-      .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
-      .print-note { display: none; }
-      @media screen {
-        body { background: #eee; padding: 24px; }
-        .page { background: #fff; padding: 0.45in; box-shadow: 0 2px 16px rgba(0,0,0,0.18); }
-        .print-note { display: block; max-width: 7.6in; margin: 0 auto 12px; font-size: 13px; }
-      }
-    </style>
-  </head>
-  <body>
-    <p class="print-note">Print this page to PDF if you need to regenerate the resume file.</p>
-    <main class="page">
-      <header class="header">
-        <div>
-          <h1>Justin Barnett</h1>
-          <p class="title">Principal AI Engineer | Full-Stack Software Engineer | Unity / XR Developer</p>
-        </div>
-        <div class="contact">
-          barnett.justin.p@gmail.com<br />
-          github.com/justinpbarnett<br />
-          linkedin.com/in/justin-p-barnett<br />
-          youtube.com/JustinPBarnett
-        </div>
-      </header>
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-left">
+        <h1>Justin Barnett</h1>
+        <div class="subtitle">Software Developer &amp; Consultant | Rock RMS, SQL Server, C#/.NET, Vue.js (Obsidian), Lava</div>
+      </div>
+      <div class="header-right">
+        <div><a href="mailto:barnett.justin.p@gmail.com">barnett.justin.p@gmail.com</a></div>
+        <div>Canton, GA (Remote)</div>
+        <div><a href="https://github.com/justinpbarnett">github.com/justinpbarnett</a></div>
+        <div><a href="https://linkedin.com/in/justin-p-barnett">linkedin.com/in/justin-p-barnett</a></div>
+      </div>
+    </header>
 
-      <section>
-        <h2>Summary</h2>
-        <p class="summary">
-          Principal AI engineer and senior full-stack developer building AI-assisted development systems, Unity/XR products, workflow automation, and production web/mobile software. Experienced founder, technical lead, educator, and rapid prototype builder across games, ministry technology, startups, and developer tooling. Known for turning ambiguous ideas into shipped prototypes, production systems, and practical training for engineering teams.
-        </p>
-      </section>
+    <section class="summary">
+      <h2>Summary</h2>
+      <p>
+        Full-stack software developer and former consultant with 7+ years across C#, .NET, and SQL Server. Currently designs and ships Rock RMS (v17 to v19) Obsidian features, Lava and SQL auditing tools, CI/CD pipelines, and internal ministry apps alongside the Rock team at Passion City Church. Previously spent 3.5 years on client-facing C#, ASP.NET, and SQL Server consulting teams at Improving (Assurant, Georgia Lottery, Cloud 9). Strongest at working directly with non-technical teams to diagnose messy operations, architect clean systems, and ship reliable, well-documented software using modern AI-assisted workflows.
+      </p>
+    </section>
 
-      <section>
-        <h2>Experience</h2>
-        <div class="item">
-          <div class="item-head"><h3>Enver Studio</h3><span class="meta">Mar 2026 - Present | Remote</span></div>
-          <p class="role">Principal AI Engineer</p>
-          <ul>
-            <li>Lead studio-wide AI adoption, AI-assisted development workflows, and developer training.</li>
-            <li>Build reusable coding-agent practices, evaluation loops, and team playbooks for faster production.</li>
-            <li>Recruit AI-forward Unity developers and build rapid solo game prototypes to prove production methods.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <div class="item-head"><h3>Passion City Church</h3><span class="meta">Jul 2025 - Present | Atlanta, GA</span></div>
-          <p class="role">Senior Software Engineer</p>
-          <ul>
-            <li>Build full-stack web and mobile applications for ministry operations, community connection, and internal workflows.</li>
-            <li>Automate cross-team processes and replace spreadsheet-heavy work with durable internal tools.</li>
-            <li>Work across Vue, Laravel, Kotlin, C#, Kubernetes, APIs, and production support.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <div class="item-head"><h3>thinAiR</h3><span class="meta">Oct 2023 - Jun 2025 | Remote</span></div>
-          <p class="role">Senior Software Engineer</p>
-          <ul>
-            <li>Led XR teams and full project lifecycles for VR/AR software using Unity and C#.</li>
-            <li>Owned architecture, implementation planning, client communication, and delivery for interactive experiences.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <div class="item-head"><h3>Foundry</h3><span class="meta">Aug 2022 - Jan 2024 | Remote</span></div>
-          <p class="role">CTO & Co-Founder</p>
-          <ul>
-            <li>Founded a VR startup, led technical direction, and raised $250K+.</li>
-            <li>Built product prototypes, investor demos, and technical roadmaps for early-stage VR concepts.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <div class="item-head"><h3>Improving</h3><span class="meta">May 2019 - Jan 2023 | Alpharetta, GA</span></div>
-          <p class="role">Software Engineer</p>
-          <ul>
-            <li>Delivered e-commerce, government, and portal projects with ASP.NET, Angular, SQL, and C#.</li>
-            <li>Worked in client-facing consulting teams to ship maintainable APIs, front ends, and integrations.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <div class="item-head"><h3>Smith Douglas Homes</h3><span class="meta">Nov 2016 - Dec 2018 | Woodstock, GA</span></div>
-          <p class="role">Assistant Superintendent</p>
-          <ul>
-            <li>Managed 20+ home builds, schedules, subcontractor coordination, and quality control.</li>
-            <li>Developed operating discipline in sequencing, communication, documentation, and field problem solving.</li>
-          </ul>
-        </div>
-      </section>
+    <section class="experience">
+      <h2>Experience</h2>
 
-      <section>
-        <h2>Selected Projects</h2>
-        <div class="project-grid">
-          <div><h3>VR Creator Club</h3><p>Built VR education community with 1,600+ members, 70+ hours of curriculum, and 220+ lessons.</p></div>
-          <div><h3>YouTube Education</h3><p>Created Unity and VR tutorials with 3M+ views teaching practical development.</p></div>
-          <div><h3>nwsltr ai</h3><p>Built AI newsletter tooling with style capture and a visual editor.</p></div>
-          <div><h3>Personal AI Tooling</h3><p>Built local knowledge systems, coding agents, automation, and context-aware daily workflow tools for research, planning, and code generation.</p></div>
-          <div><h3>VR Projects</h3><p>Created Unity VR experiments including County Fair, Twisted Barrel, and a sailing physics prototype.</p></div>
-          <div><h3>Developer Content</h3><p>Translate complex Unity, XR, and AI workflows into tutorials, examples, and repeatable implementation patterns.</p></div>
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title-group">
+            <span class="role-company">Passion City Church</span> &middot; <span class="role-title">Senior Software Engineer</span>
+          </div>
+          <div class="role-meta">Jul 2025 - Present | Atlanta, GA</div>
         </div>
-      </section>
-
-      <section>
-        <h2>Skills</h2>
-        <ul class="skills">
-          <li>AI engineering, coding agents, workflow automation, context engineering</li>
-          <li>Unity, C#, VR/AR/XR, game prototyping, technical leadership</li>
-          <li>Vue, Next.js, Laravel, ASP.NET, Angular, Kotlin, SQL, Supabase</li>
-          <li>Kubernetes, Docker, CI/CD, developer tooling, automation, production support</li>
-          <li>Technical writing, developer education, hiring, mentoring, client communication</li>
+        <ul class="bullets">
+          <li>Architect and deliver custom Rock RMS (v17 to v19) features and upgrades alongside the Rock team across C#, Obsidian (Vue 3 / TypeScript), ASP.NET WebForms (RockWeb), and Lava, including a live Communication Entry Wizard SMS/MMS cost estimator and fixes for v19 EF/SQL migration and theme-build breaks.</li>
+          <li>Designed and shipped Rock Doctor (.NET / C#, Vue 3, Firestore, Cloud Run), a PII-scrubbed auditing dashboard on a least-privilege read-only Rock REST role across 27 controllers that statically checks 2,690+ Lava templates, 660+ workflows, and 1,230+ data views, exposed a 7.4% silent workflow failure rate, and links into Passion's reconciled Thursday Slack exception recap.</li>
+          <li>Engineered Passion's Rock RMS CI/CD and database safety pipeline (GitHub Actions, Windows IIS, Cloud SQL, PowerShell/Pester): conditional artifact repackaging ships non-compiled RockWeb and Lava updates in minutes (vs. ~30-minute full builds), paired with per-PR IIS test sites, EF version/migration guards, and batched T-SQL staging anonymization for structured contact and login columns.</li>
+          <li>Built rock-tools (Python CLI and Playwright over Rock REST/OData APIs) for auditing and browser-testing Rock workflows, pages, data views, and check-in setups, plus Connect Students (.NET, Vue 3, PostgreSQL) consolidating two camp apps around idempotent Rock registration imports and check-in labels.</li>
+          <li>Shipped an internal Jira request portal (.NET / C#, Vue 3, Rock staff API) for 187 unlicensed staff (~1,330 annual requests) to centralize intake and avoid $30K+/year in seat licensing; led internal AI development workflow training for Passion's tech team and wrote plain-language runbooks for ministry staff.</li>
         </ul>
-      </section>
+      </article>
 
-      <section>
-        <h2>Speaking & Education</h2>
-        <p>Panelist at Web3 ATL (2023) and AWE (2023). Teach VR, Unity, and software development through YouTube tutorials with 3M+ views. BS Software Engineering, Kennesaw State University (2020).</p>
-      </section>
-    </main>
-  </body>
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title-group">
+            <span class="role-company">thinAiR</span> &middot; <span class="role-title">Senior Software Engineer</span>
+          </div>
+          <div class="role-meta">Oct 2023 - Jun 2025 | Remote</div>
+        </div>
+        <ul class="bullets">
+          <li>Led remote C# engineering teams building enterprise 3D and VR sales configurators (including a Range Rover UI and retail configurators) from planning through delivery.</li>
+          <li>Owned client discovery calls, technical architecture, interviewing, and formal SDLC documentation (PRDs, design docs, and test plans).</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title-group">
+            <span class="role-company">Foundry</span> &middot; <span class="role-title">Co-Founder &amp; Lead Software Engineer</span>
+          </div>
+          <div class="role-meta">Jan 2023 - Oct 2023 | Remote</div>
+        </div>
+        <ul class="bullets">
+          <li>Led C# technical direction and built enterprise B2B software prototypes for clients including Dell and Cr&eacute;dit Agricole; raised $250K+ in early funding.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-header">
+          <div class="role-title-group">
+            <span class="role-company">Improving</span> &middot; <span class="role-title">Software Engineer (Consultant)</span>
+          </div>
+          <div class="role-meta">May 2019 - Jan 2023 | Alpharetta, GA</div>
+        </div>
+        <ul class="bullets">
+          <li>Built and maintained client-facing web and portal applications in C#, ASP.NET, SQL Server, REST APIs, and Angular for enterprise clients including Assurant, Georgia Lottery, and Cloud 9.</li>
+          <li>Designed relational SQL Server schemas and queries, built REST APIs and third-party integrations, and protected data integrity across production releases.</li>
+          <li>Owned consulting delivery directly with client stakeholders, including discovery, requirements scoping, technical documentation, sprint demos, and handoffs.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Rock RMS &amp; Ministry Tech:</strong> Rock RMS (v17 to v19), Obsidian (Vue 3 / TypeScript), Lava (Fluid / Liquid), ASP.NET WebForms (RockWeb), Rock REST / OData APIs, Workflows, Data Views, Check-In &amp; Registrations, Planning Center API</li>
+        <li><strong>Languages &amp; Databases:</strong> C#, .NET / ASP.NET, SQL Server (T-SQL), Database Migrations &amp; Data Integrity, PostgreSQL, Vue.js, TypeScript / JavaScript, Angular, Python, HTML / CSS</li>
+        <li><strong>APIs, Infrastructure &amp; Tooling:</strong> REST APIs, Windows Server / IIS, Cloud SQL, GitHub Actions CI/CD, PowerShell / Pester, Google Cloud (Cloud Run, Firestore), Playwright</li>
+        <li><strong>Consulting &amp; Workflow:</strong> System Architecture, Client Discovery &amp; Scoping, Technical Documentation &amp; Runbooks, Staff Training &amp; Mentoring, Production Triage, AI-Assisted Development &amp; Verification</li>
+      </ul>
+    </section>
+
+    <section class="education">
+      <h2>Ministry Project, Education &amp; Teaching</h2>
+      <ul class="edu-list">
+        <li><strong>Keep (keep.church):</strong> Volunteer ministry project built for my home church (New Life Canton) connected to Planning Center (PostgreSQL, REST APIs, automated Monday morning pastoral reports); piloted across 271 households, flagging 51 drifting households for pastoral care.</li>
+        <li><strong>Education:</strong> B.S. Software Engineering, Minor in Computer Science, Kennesaw State University <em>(2020)</em></li>
+        <li><strong>Teaching &amp; Communication:</strong> Built a 1,600+ member developer community, 40+ hour C# course, and YouTube channel (~43K subscribers, 3M+ views) focused on breaking down complex software simply; former VR bootcamp instructor at XR Terra.</li>
+      </ul>
+    </section>
+  </div>
+</body>
 </html>
