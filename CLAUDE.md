@@ -2,6 +2,15 @@
 
 This repo is a static HTML website. There is no build step.
 
+## Design & checks
+
+- Visual standard: `~/dev/design/SOFTWARE.md` (shared stylesheet in `assets/styles.css`, interactive helpers in `assets/site.js`).
+- Run local hygiene check before committing or deploying:
+
+```bash
+node scripts/audit-site.mjs
+```
+
 ## Deployment
 
 Use Cloudflare Pages via Wrangler. Do not use Vercel for this site.

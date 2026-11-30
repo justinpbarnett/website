@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0C0E10" />
     <title>Justin Barnett - Software Engineer &amp; Consultant</title>
     <meta
       name="description"
@@ -22,566 +23,175 @@
     <meta name="twitter:title" content="Justin Barnett - Software Engineer &amp; Consultant" />
     <meta name="twitter:description" content="Full-stack software engineer and former consultant building Rock RMS systems, C#/.NET and SQL Server apps, and practical developer tools." />
     <meta name="twitter:image" content="https://justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: monospace;
-        font-size: 13px;
-        line-height: 1.5;
-        color: #ccc;
-        background-color: #000;
-        margin: 0;
-        padding: 0;
-      }
-      .navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 180px;
-        height: 100vh;
-        background-color: #0a0a0a;
-        border-right: 1px solid #333;
-        padding: 0;
-        overflow-y: auto;
-      }
-      .nav-container {
-        display: flex;
-        flex-direction: column;
-        padding: 0;
-        max-width: none;
-      }
-      .nav-logo {
-        display: block;
-        color: #fff;
-        text-decoration: none;
-        font-size: 14px;
-        padding: 15px;
-        border-bottom: 1px solid #333;
-      }
-      .nav-logo:hover {
-        background-color: #1a1a1a;
-      }
-      .nav-menu {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-      }
-      .nav-menu li {
-        margin: 0;
-      }
-      .nav-link {
-        display: block;
-        color: #999;
-        text-decoration: none;
-        padding: 10px 15px;
-      }
-      .nav-link:hover,
-      .nav-link.active {
-        color: #fff;
-        background-color: #1a1a1a;
-      }
-      .container {
-        margin-left: 180px;
-        padding: 30px;
-        max-width: 800px;
-        min-height: 100vh;
-      }
-      h1,
-      h2,
-      h3 {
-        color: #fff;
-        font-weight: normal;
-        margin-bottom: 10px;
-        margin-top: 20px;
-      }
-      h1 {
-        font-size: 18px;
-      }
-      h2 {
-        font-size: 16px;
-      }
-      h3 {
-        font-size: 14px;
-      }
-      .hero,
-      .content-section {
-        margin-bottom: 30px;
-        padding: 0;
-        border: none;
-        background: none;
-      }
-      .hero h1 {
-        margin-top: 0;
-      }
-      .subtitle {
-        color: #999;
-        font-size: 13px;
-        margin-top: 5px;
-      }
-      .content-section {
-        position: static;
-      }
-      .content-section h2 {
-        text-transform: none;
-        letter-spacing: normal;
-        padding: 0;
-        margin-top: 25px;
-      }
-      .content-section p {
-        color: #ccc;
-        margin-bottom: 10px;
-      }
-      a {
-        color: #fff;
-        text-decoration: underline;
-      }
-      a:hover,
-      a:visited {
-        color: #999;
-      }
-      .external-link {
-        color: #fff;
-      }
-      ul,
-      ol {
-        margin: 10px 0 10px 20px;
-        color: #ccc;
-      }
-      li {
-        margin-bottom: 5px;
-      }
-      .timeline {
-        margin: 15px 0;
-        padding: 0;
-      }
-      .timeline-item {
-        margin-bottom: 25px;
-        padding: 0;
-        border: none;
-      }
-      .timeline-item:last-child {
-        border-bottom: none;
-      }
-      .timeline-header {
-        display: block;
-        margin-bottom: 5px;
-      }
-      .timeline-header h3 {
-        display: block;
-        font-size: 14px;
-        color: #fff;
-        margin: 0 0 3px 0;
-      }
-      .timeline-period {
-        color: #666;
-        font-size: 12px;
-        display: block;
-        margin: 0 0 5px 0;
-        background: none;
-        border: none;
-        padding: 0;
-      }
-      .timeline-role {
-        color: #ccc;
-        font-weight: normal;
-        margin-bottom: 3px;
-        font-size: 13px;
-      }
-      .timeline-location {
-        color: #666;
-        font-size: 12px;
-      }
-      .timeline-item > p {
-        color: #999;
-        font-size: 13px;
-        margin: 8px 0;
-      }
-      .tech-tags {
-        margin: 8px 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .tag {
-        background: none;
-        color: #666;
-        border: none;
-        padding: 0;
-        font-size: 12px;
-      }
-      .tag::after {
-        content: ",";
-      }
-      .tag:last-child::after {
-        content: none;
-      }
-      .tag:hover {
-        background: none;
-        color: #999;
-      }
-      .projects-grid {
-        display: block;
-        margin: 15px 0;
-        padding: 0;
-      }
-      .project-card {
-        background: none;
-        border: none;
-        padding: 0;
-        margin-bottom: 20px;
-      }
-      .project-card h3 {
-        margin-top: 0;
-        margin-bottom: 5px;
-        color: #fff;
-        padding: 0;
-      }
-      .project-card p {
-        color: #999;
-        padding: 0;
-        margin-bottom: 5px;
-      }
-      .project-link {
-        color: #fff;
-        margin: 5px 0 0 0;
-      }
-      .project-links {
-        margin: 10px 0;
-      }
-      .speaking-list {
-        margin: 15px 0;
-        padding: 0;
-      }
-      .speaking-item {
-        background: none;
-        border: none;
-        padding: 0;
-        margin-bottom: 20px;
-      }
-      .speaking-item h3 {
-        margin-top: 0;
-        margin-bottom: 5px;
-        color: #fff;
-      }
-      .speaking-item p {
-        color: #999;
-      }
-      .location {
-        color: #666;
-      }
-      .education-item {
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 15px 0;
-      }
-      .education-item h3 {
-        margin-top: 0;
-        margin-bottom: 5px;
-        color: #fff;
-      }
-      .education-item p {
-        color: #999;
-      }
-      .featured-project {
-        grid-column: 1/-1;
-        border: 1px solid #333;
-        background: none;
-        padding: 0;
-        margin-bottom: 25px;
-      }
-      .role {
-        color: #ccc;
-        text-transform: none;
-        letter-spacing: normal;
-        font-weight: normal;
-      }
-      .expertise-grid {
-        display: block;
-        margin: 15px 0;
-        padding: 0;
-      }
-      .expertise-card {
-        background: none;
-        border: none;
-        padding: 0;
-        margin-bottom: 20px;
-      }
-      .expertise-card h3 {
-        margin-top: 0;
-        margin-bottom: 5px;
-        color: #fff;
-      }
-      .expertise-card p {
-        color: #999;
-        padding: 0;
-      }
-      .contact-highlight {
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 15px 0;
-      }
-      .contact-highlight h2 {
-        color: #fff;
-      }
-      .contact-card {
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 15px 0;
-      }
-      .contact-card h3 {
-        color: #fff;
-        margin-bottom: 5px;
-      }
-      .contact-card p {
-        color: #999;
-      }
-      .contact-card a {
-        color: #fff;
-      }
-      .contact-grid {
-        display: block;
-        margin: 15px 0;
-        padding: 0;
-      }
-      .contact-method {
-        background: none;
-        border: none;
-        padding: 0;
-        margin-bottom: 15px;
-        text-align: left;
-      }
-      .contact-method h3 {
-        color: #fff;
-        margin-bottom: 5px;
-      }
-      .contact-method a {
-        color: #fff;
-      }
-      .social-links {
-        display: block;
-        margin: 15px 0;
-        padding: 0;
-      }
-      .social-card {
-        background: none;
-        border: none;
-        padding: 0;
-        margin-bottom: 15px;
-        display: block;
-        text-decoration: none;
-      }
-      .social-icon {
-        display: none;
-      }
-      .social-info h3 {
-        color: #fff;
-        margin-bottom: 3px;
-      }
-      .social-info p {
-        color: #666;
-      }
-      .cta-section {
-        margin: 20px 0;
-        text-align: left;
-      }
-      .btn {
-        background-color: #000;
-        color: #fff;
-        border: 1px solid #666;
-        padding: 5px 10px;
-        text-decoration: none;
-        display: inline-block;
-        font-family: monospace;
-        cursor: pointer;
-        font-size: 13px;
-      }
-      .btn-primary {
-        color: #fff;
-      }
-      .btn-primary:hover {
-        background-color: #1a1a1a;
-        color: #fff;
-      }
-      .footer {
-        background-color: #0a0a0a;
-        border-top: 1px solid #333;
-        padding: 20px 30px;
-        margin-top: 50px;
-        margin-left: -30px;
-        margin-right: -30px;
-        color: #666;
-        text-align: center;
-        font-size: 12px;
-      }
-      strong {
-        color: #fff;
-        font-weight: normal;
-      }
-      @media (max-width: 768px) {
-        .navbar {
-          position: static;
-          width: 100%;
-          height: auto;
-          border-right: none;
-          border-bottom: 1px solid #333;
-        }
-        .nav-menu {
-          flex-direction: row;
-          flex-wrap: wrap;
-        }
-        .nav-menu li {
-          flex: 1 1 auto;
-        }
-        .nav-link {
-          text-align: center;
-          padding: 10px;
-        }
-        .container {
-          margin-left: 0;
-          padding: 20px;
-        }
-        .footer {
-          margin-left: -20px;
-          margin-right: -20px;
-          padding: 20px;
-        }
-      }
-      @media (max-width: 480px) {
-        body {
-          font-size: 12px;
-        }
-        .nav-menu {
-          flex-direction: column;
-        }
-        .nav-link {
-          text-align: left;
-        }
-        h1 {
-          font-size: 16px;
-        }
-        h2 {
-          font-size: 14px;
-        }
-        h3 {
-          font-size: 13px;
-        }
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="index.html" class="nav-logo">Justin Barnett</a>
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link active">About</a></li>
-          <li><a href="work.html" class="nav-link">Work</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="top">
+      <div class="top-in">
+        <div class="brand">
+          <a href="index.html" class="brand-link">
+            <svg class="emblem" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3" width="17" height="18" rx="1" fill="none" stroke="#8E99A2" stroke-width="1.2" />
+              <path d="M7.5 8h9M7.5 12h6.5" fill="none" stroke="#59646D" stroke-width="1.1" />
+              <path d="M7.5 16h9" fill="none" stroke="#E5A93C" stroke-width="1.4" />
+            </svg>
+            <span class="wordmark">JUSTIN BARNETT</span>
+          </a>
+          <span class="hair" aria-hidden="true"></span>
+          <span class="console">ENGINEER</span>
+        </div>
+
+        <nav class="tabs" aria-label="Primary">
+          <a href="index.html" class="tab" aria-current="page">About</a>
+          <a href="work.html" class="tab">Work</a>
+          <a href="contact.html" class="tab">Contact</a>
+        </nav>
+
+        <div class="utils">
+          <a
+            href="Justin_Barnett_Resume.pdf"
+            class="btn primary"
+            download
+            title="Download one-page PDF resume"
+            >Resume PDF</a
+          >
+        </div>
       </div>
-    </nav>
+    </header>
 
-    <main class="container">
-      <section class="hero">
-        <h1>Software Engineer &amp; Consultant</h1>
-        <p class="subtitle">
-          Building Rock RMS systems, C#/.NET apps, and practical tools for ministry and business teams.
-        </p>
-      </section>
+    <main id="content">
+      <div class="stack">
+        <section class="panel brk" aria-labelledby="hero-title">
+          <div class="ph">
+            <div class="pt">
+              About
+              <span class="sect">Canton, GA</span>
+            </div>
+            <div class="tools">
+              <a href="work.html" class="btn">Work</a>
+              <a href="contact.html" class="btn">Contact</a>
+            </div>
+          </div>
 
-      <section class="content-section">
-        <h2>About Me</h2>
-        <p>
-          I'm a full-stack software engineer at
-          <strong>Passion City Church</strong>, where I work alongside our Rock
-          team on Rock RMS (v17 to v19), Obsidian (Vue 3), Lava, SQL Server
-          tooling, CI/CD pipelines, and internal ministry apps.
-        </p>
-        <p>
-          Before Passion, I spent 3.5 years on client-facing C#, ASP.NET, and
-          SQL Server consulting teams at <strong>Improving</strong> (building
-          systems for Assurant, Georgia Lottery, and Cloud 9), led remote C#
-          teams at <strong>thinAiR</strong>, and co-founded
-          <strong>Foundry</strong>. Outside of work, I built
-          <strong>Keep</strong>, a volunteer pastoral care tool
-          for my home church connected to Planning Center.
-        </p>
-        <p>
-          My background is hands-on across consulting, church technology,
-          education, and practical AI tooling. The through line is simple: sit
-          directly with non-technical teams, untangle messy operations, and ship
-          well-documented software people actually use.
-        </p>
-      </section>
+          <div class="hero">
+            <h1 id="hero-title">Software Engineer &amp; Consultant</h1>
+            <p class="subtitle">
+              Building Rock RMS systems, C#/.NET apps, and practical tools for ministry and business teams.
+            </p>
+          </div>
 
-      <section class="content-section">
-        <h2>What I Work On</h2>
-        <ul>
-          <li>Rock RMS (v17 to v19), Obsidian (Vue 3 / TypeScript), Lava, and ASP.NET WebForms</li>
-          <li>C#, .NET, SQL Server (T-SQL), database migrations, and REST/OData APIs</li>
-          <li>CI/CD safety pipelines, internal ministry web apps, and technical runbooks</li>
-          <li>AI-assisted prototyping, automated verification, and developer training</li>
-        </ul>
-      </section>
+          <div class="pb stack-sm">
+            <div class="meta-grid" aria-label="Profile overview">
+              <div class="mg">
+                <span>Current</span>
+                <b>Passion City Church</b>
+              </div>
+              <div class="mg">
+                <span>Core Stack</span>
+                <b>Rock RMS · C# · SQL</b>
+              </div>
+              <div class="mg">
+                <span>Location</span>
+                <b>Canton, GA</b>
+              </div>
+              <div class="mg">
+                <span>Education</span>
+                <b>B.S. Software Eng.</b>
+              </div>
+            </div>
 
-      <section class="content-section">
-        <h2>Background</h2>
-        <p>
-          I hold a B.S. in Software Engineering (Minor in Computer Science) from
-          Kennesaw State University, taught as a VR bootcamp instructor at XR
-          Terra, and built a developer YouTube channel with ~43K subscribers and
-          3M+ views.
-        </p>
-      </section>
+            <div class="reading-sheet">
+              <article class="prose">
+                <h2>About Me</h2>
+                <p>
+                  I'm a full-stack software engineer at
+                  <strong>Passion City Church</strong>, where I work alongside our Rock
+                  team on Rock RMS (v17 to v19), Obsidian (Vue 3), Lava, SQL Server
+                  tooling, CI/CD pipelines, and internal ministry apps.
+                </p>
+                <p>
+                  Before Passion, I spent 3.5 years on client-facing C#, ASP.NET, and
+                  SQL Server consulting teams at <strong>Improving</strong> (building
+                  systems for Assurant, Georgia Lottery, and Cloud 9), led remote C#
+                  teams at <strong>thinAiR</strong>, and co-founded
+                  <strong>Foundry</strong>. Outside of work, I built
+                  <strong>Keep</strong>, a volunteer pastoral care tool
+                  for my home church connected to Planning Center.
+                </p>
+                <p>
+                  My background is hands-on across consulting, church technology,
+                  education, and practical AI tooling. The through line is simple: sit
+                  directly with non-technical teams, untangle messy operations, and ship
+                  well-documented software people actually use.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="work-focus-heading">
+          <div class="ph">
+            <h2 class="pt" id="work-focus-heading">What I Work On</h2>
+            <span class="sect">Focus areas</span>
+          </div>
+          <div class="pb">
+            <ul class="focus-list">
+              <li>
+                <span class="focus-idx" aria-hidden="true">01</span>
+                <span>Rock RMS (v17 to v19), Obsidian (Vue 3 / TypeScript), Lava, and ASP.NET WebForms</span>
+              </li>
+              <li>
+                <span class="focus-idx" aria-hidden="true">02</span>
+                <span>C#, .NET, SQL Server (T-SQL), database migrations, and REST/OData APIs</span>
+              </li>
+              <li>
+                <span class="focus-idx" aria-hidden="true">03</span>
+                <span>CI/CD safety pipelines, internal ministry web apps, and technical runbooks</span>
+              </li>
+              <li>
+                <span class="focus-idx" aria-hidden="true">04</span>
+                <span>AI-assisted prototyping, automated verification, and developer training</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="background-heading">
+          <div class="ph">
+            <h2 class="pt" id="background-heading">Background</h2>
+            <span class="sect">Education &amp; teaching</span>
+          </div>
+          <div class="pb stack-sm">
+            <div class="prose">
+              <p>
+                I hold a B.S. in Software Engineering (Minor in Computer Science) from
+                Kennesaw State University, taught as a VR bootcamp instructor at XR
+                Terra, and built a developer YouTube channel with ~43K subscribers and
+                3M+ views.
+              </p>
+            </div>
+            <div class="section-actions">
+              <a href="work.html" class="btn">View Work &amp; Projects &rarr;</a>
+              <a href="contact.html" class="btn">Get in Touch &rarr;</a>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <footer class="footer">
-      <p>&copy; 2026 Justin Barnett. All rights reserved.</p>
+    <footer class="site-footer">
+      <div class="site-footer-in">
+        <p class="footer-copy">&copy; 2026 Justin Barnett. All rights reserved.</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="contact.html">Contact</a>
+          <a href="Justin_Barnett_Resume.pdf" download>Resume PDF</a>
+        </nav>
+      </div>
     </footer>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const e = window.location.pathname.split("/").pop() || "index.html";
-        (document.querySelectorAll(".nav-link").forEach((t) => {
-          const n = t.getAttribute("href");
-          n === e || ("" === e && "index.html" === n)
-            ? t.classList.add("active")
-            : t.classList.remove("active");
-        }),
-          document.querySelectorAll('a[href^="#"]').forEach((e) => {
-            e.addEventListener("click", function (e) {
-              e.preventDefault();
-              const t = document.querySelector(this.getAttribute("href"));
-              t && t.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-          }));
-        const t = new IntersectionObserver(
-          (e) => {
-            e.forEach((e) => {
-              e.isIntersecting &&
-                ((e.target.style.opacity = "1"),
-                (e.target.style.transform = "translateY(0)"));
-            });
-          },
-          { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-        );
-        document
-          .querySelectorAll(
-            ".content-section, .expertise-card, .project-card, .timeline-item, .social-card",
-          )
-          .forEach((e) => {
-            ((e.style.opacity = "0"),
-              (e.style.transform = "translateY(20px)"),
-              (e.style.transition = "opacity 0.5s ease, transform 0.5s ease"),
-              t.observe(e));
-          });
-      });
-    </script>
   </body>
 </html>

@@ -9,7 +9,8 @@ Static personal website for `justinpbarnett.com`.
 - `contact.html` - contact page
 - `resume.html` - printable resume source
 - `Justin_Barnett_Resume.pdf` - downloadable one-page resume
-- `assets/` - images and social preview assets
+- `assets/` - shared stylesheet (`styles.css`), helper script (`site.js`), and social preview assets
+- `scripts/audit-site.mjs` - zero-dependency design-token, link, and markup check (`node scripts/audit-site.mjs`)
 
 ## Deployment
 

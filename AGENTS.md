@@ -4,6 +4,12 @@
 
 Static HTML/CSS site. Edit files directly. No package install or build command is required.
 
+Shared styles live in `assets/styles.css` (aligned with `~/dev/design/SOFTWARE.md`) and shared copy/export helpers live in `assets/site.js`. Verify changes locally with:
+
+```bash
+node scripts/audit-site.mjs
+```
+
 ## Deploy
 
 Deploy with Cloudflare Pages using Wrangler. This repo is not deployed through Vercel.
