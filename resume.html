@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Justin Barnett | Senior Software Engineer &amp; Consultant</title>
+  <title>Justin Barnett | Software Developer &amp; Consultant</title>
   <style>
     @page {
       size: letter;
@@ -50,6 +50,11 @@
       letter-spacing: -0.02em;
       line-height: 1.08;
       margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .nowrap {
+      white-space: nowrap;
     }
 
     .header-left .subtitle {
@@ -247,7 +252,7 @@
         </div>
         <ul class="bullets">
           <li>Architect and deliver custom Rock RMS (v17 to v19) features and upgrades alongside the Rock team across C#, Obsidian (Vue 3 / TypeScript), ASP.NET WebForms (RockWeb), and Lava, including a live Communication Entry Wizard SMS/MMS cost estimator and fixes for v19 EF/SQL migration and theme-build breaks.</li>
-          <li>Designed and shipped Rock Doctor (.NET / C#, Vue 3, Firestore, Cloud Run), a PII-scrubbed auditing dashboard on a least-privilege read-only Rock REST role across 27 controllers that statically checks 2,690+ Lava templates, 660+ workflows, and 1,230+ data views, exposed a 7.4% silent workflow failure rate, and links into Passion's reconciled Thursday Slack exception recap.</li>
+          <li>Designed and shipped Rock Doctor (.NET / C#, Vue 3, Firestore, Cloud Run), a PII-scrubbed auditing dashboard on a <span class="nowrap">least-privilege</span> <span class="nowrap">read-only</span> Rock REST role across 27 controllers that statically checks 2,690+ Lava templates, 660+ workflows, and 1,230+ data views, exposed a 7.4% silent workflow failure rate, and links into Passion's reconciled Thursday Slack exception recap.</li>
           <li>Engineered Passion's Rock RMS CI/CD and database safety pipeline (GitHub Actions, Windows IIS, Cloud SQL, PowerShell/Pester): conditional artifact repackaging ships non-compiled RockWeb and Lava updates in minutes (vs. ~30-minute full builds), paired with per-PR IIS test sites, EF version/migration guards, and batched T-SQL staging anonymization for structured contact and login columns.</li>
           <li>Built rock-tools (Python CLI and Playwright over Rock REST/OData APIs) for auditing and browser-testing Rock workflows, pages, data views, and check-in setups, plus Connect Students (.NET, Vue 3, PostgreSQL) consolidating two camp apps around idempotent Rock registration imports and check-in labels.</li>
           <li>Shipped an internal Jira request portal (.NET / C#, Vue 3, Rock staff API) for 187 unlicensed staff (~1,330 annual requests) to centralize intake and avoid $30K+/year in seat licensing; led internal AI development workflow training for Passion's tech team and wrote plain-language runbooks for ministry staff.</li>
@@ -307,7 +312,7 @@
     <section class="education">
       <h2>Ministry Project, Education &amp; Teaching</h2>
       <ul class="edu-list">
-        <li><strong>Keep (keep.church):</strong> Volunteer ministry project built for my home church (New Life Canton) connected to Planning Center (PostgreSQL, REST APIs, automated Monday morning pastoral reports); piloted across 271 households, flagging 51 drifting households for pastoral care.</li>
+        <li><strong>Keep (Pastoral Care Tool):</strong> Volunteer ministry project built for my home church (New Life Canton) connected to Planning Center (PostgreSQL, REST APIs, automated Monday morning pastoral reports); piloted across 271 households, flagging 51 drifting households for pastoral care.</li>
         <li><strong>Education:</strong> B.S. Software Engineering, Minor in Computer Science, Kennesaw State University <em>(2020)</em></li>
         <li><strong>Teaching &amp; Communication:</strong> Built a 1,600+ member developer community, 40+ hour C# course, and YouTube channel (~43K subscribers, 3M+ views) focused on breaking down complex software simply; former VR bootcamp instructor at XR Terra.</li>
       </ul>
