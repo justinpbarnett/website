@@ -115,7 +115,7 @@
           <div class="ledger-metrics">
             <div class="ledger-kv">
               <span class="ledger-k">Median wall</span>
-              <span class="ledger-v${isTop ? " is-amber" : ""}">${run.median_wall_s}s</span>
+              <span class="ledger-v${isTop ? " is-act" : ""}">${run.median_wall_s}s</span>
             </div>
             <div class="ledger-kv">
               <span class="ledger-k">Total wall</span>

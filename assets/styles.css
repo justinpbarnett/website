@@ -1,21 +1,21 @@
 :root {
-  --void: #0C0E10;
-  --well: #080A0C;
-  --panel: #13171A;
-  --elev: #191F24;
-  --line: #232A30;
-  --bevel: #313B42;
-  --ret: #435059;
-  --grid: #1A2025;
-  --ink: #E7EAED;
-  --ink2: #8E99A2;
-  --dim: #59646D;
-  --amber: #E5A93C;
+  --void: #0B0C0E;
+  --well: #08090B;
+  --panel: #141517;
+  --elev: #1B1D21;
+  --line: #2B2C31;
+  --bevel: #3A3C44;
+  --ret: #52545E;
+  --grid: #1E2026;
+  --ink: #E7E5DF;
+  --ink2: #9C9A93;
+  --dim: #70706E;
+  --act: #FFD60A;
+  --act-ink: #0B0C0E;
+  --act-t: rgba(255, 214, 10, 0.09);
   --green: #38B87C;
-  --red: #D9534F;
-  --blue: #6EA8CE;
-  --amber-t: rgba(229, 169, 60, 0.10);
   --green-t: rgba(56, 184, 124, 0.10);
+  --red: #DC143C;
   --mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
   --bar: 58px;
@@ -63,22 +63,23 @@ button {
 }
 
 a {
-  color: var(--amber);
-  text-decoration-color: rgba(229, 169, 60, 0.42);
+  color: var(--act);
+  text-decoration-color: rgba(255, 214, 10, 0.42);
   text-underline-offset: 3px;
 }
 
 a:hover {
-  text-decoration-color: var(--amber);
+  text-decoration-color: var(--act);
 }
 
 :focus-visible {
-  outline: 1px solid var(--amber);
+  outline: 1px solid var(--act);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(229, 169, 60, 0.28);
+  background: var(--act);
+  color: var(--act-ink);
 }
 
 .btn,
@@ -95,6 +96,7 @@ a:hover {
 .stat-label,
 .stat-val,
 .work-meta,
+.release-notice,
 .project-link,
 .note-date,
 .note-platform,
@@ -114,10 +116,10 @@ a:hover {
   top: 10px;
   z-index: 60;
   padding: 8px 12px;
-  background: var(--well);
-  color: var(--amber);
-  border: 1px solid var(--amber);
-  border-radius: 2px;
+  background: var(--act);
+  color: var(--act-ink);
+  border: 1px solid var(--act);
+  border-radius: 0;
   font: 600 11px/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -165,7 +167,7 @@ a:hover {
 }
 
 .brand-link:hover .wordmark {
-  color: var(--amber);
+  color: var(--act);
 }
 
 .emblem {
@@ -182,7 +184,7 @@ a:hover {
 }
 
 .emblem-accent {
-  stroke: var(--amber);
+  stroke: var(--act);
 }
 
 .wordmark {
@@ -230,7 +232,7 @@ a:hover {
   right: 14px;
   bottom: -1px;
   height: 2px;
-  background: var(--amber);
+  background: var(--act);
 }
 
 .utils {
@@ -261,8 +263,8 @@ main {
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 2px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
   min-width: 0;
 }
 
@@ -300,7 +302,7 @@ main {
 
 .ph-sub {
   border-top: 1px solid var(--line);
-  background: rgba(8, 10, 12, 0.35);
+  background: rgba(8, 9, 11, 0.45);
 }
 
 .pt {
@@ -339,7 +341,7 @@ main {
 
 /* Pattern 26 §4.1 subtle dot-lattice ground & dotted rules */
 .dot-lattice {
-  background-image: radial-gradient(circle, rgba(142, 153, 162, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(156, 154, 147, 0.14) 1px, transparent 1px);
   background-size: 16px 16px;
   background-position: 8px 8px;
 }
@@ -353,7 +355,7 @@ main {
   background-position: left center;
 }
 
-/* Buttons */
+/* Buttons (Pattern 26 P1: yellow ink on dark ground; dark ink on yellow fill) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -367,7 +369,7 @@ main {
   color: var(--ink2);
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 8px 12px;
   text-decoration: none;
   cursor: pointer;
@@ -382,16 +384,16 @@ main {
 }
 
 .btn.primary {
-  color: var(--amber);
-  border-color: rgba(229, 169, 60, 0.55);
-  background: var(--amber-t);
+  color: var(--act);
+  border-color: rgba(255, 214, 10, 0.65);
+  background: var(--act-t);
   font-weight: 600;
 }
 
 .btn.primary:hover {
-  background: rgba(229, 169, 60, 0.18);
-  border-color: var(--amber);
-  color: var(--amber);
+  background: var(--act);
+  border-color: var(--act);
+  color: var(--act-ink);
 }
 
 .btn.copied {
@@ -462,7 +464,7 @@ main {
 }
 
 .hero-copy .accent-period {
-  color: var(--amber);
+  color: var(--act);
 }
 
 .subtitle {
@@ -487,7 +489,7 @@ main {
   padding: 16px;
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   min-width: 0;
 }
 
@@ -513,7 +515,7 @@ main {
 }
 
 .hero-visual-cap strong {
-  color: var(--amber);
+  color: var(--act);
   font-weight: 600;
 }
 
@@ -553,8 +555,8 @@ main {
   color: var(--ink);
 }
 
-.stat-val.is-amber {
-  color: var(--amber);
+.stat-val.is-act {
+  color: var(--act);
 }
 
 /* Dot-strip ratio gauge (Pattern 26 §4.1) */
@@ -574,7 +576,7 @@ main {
 }
 
 .dot-pip.is-on {
-  background: var(--amber);
+  background: var(--act);
 }
 
 .dot-pip.is-on-muted {
@@ -605,7 +607,7 @@ main {
 }
 
 .bench-row:hover {
-  background: rgba(25, 31, 36, 0.45);
+  background: rgba(27, 29, 33, 0.55);
 }
 
 .bench-id {
@@ -631,7 +633,7 @@ main {
   color: var(--ink2);
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 4px 7px;
 }
 
@@ -642,17 +644,17 @@ main {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 6px;
-  border-radius: 2px;
+  border-radius: 0;
   border: 1px solid var(--line);
   color: var(--ink2);
   background: var(--well);
 }
 
 .bench-badge.is-primary {
-  font-weight: 600;
-  border-color: rgba(229, 169, 60, 0.45);
-  color: var(--amber);
-  background: var(--amber-t);
+  font-weight: 700;
+  border-color: var(--act);
+  color: var(--act-ink);
+  background: var(--act);
 }
 
 .bench-sub {
@@ -681,7 +683,7 @@ main {
 }
 
 .bench-num.is-best {
-  color: var(--amber);
+  color: var(--act);
 }
 
 .bench-metric {
@@ -709,7 +711,7 @@ main {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--amber);
+  color: var(--act);
   white-space: nowrap;
 }
 
@@ -727,7 +729,7 @@ main {
 .ledger-card {
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 20px 22px;
   display: grid;
   gap: 14px;
@@ -787,8 +789,8 @@ main {
   color: var(--ink);
 }
 
-.ledger-v.is-amber {
-  color: var(--amber);
+.ledger-v.is-act {
+  color: var(--act);
 }
 
 .ledger-v.is-green {
@@ -813,10 +815,15 @@ main {
   max-width: 68ch;
 }
 
-/* Selected Public Work Grid */
+/* Selected Public Work: Flagship #1 + Tight 3-Card Row */
+.work-stack {
+  display: grid;
+  gap: 16px;
+}
+
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -827,14 +834,27 @@ main {
   padding: 20px;
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   min-width: 0;
+}
+
+.project-card.is-featured {
+  padding: 22px 24px;
+  border-left: 2px solid var(--act);
+  gap: 12px;
 }
 
 .project-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-title-row {
+  display: flex;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -842,6 +862,10 @@ main {
 .project-card h3 {
   font: 600 15.5px/1.3 var(--sans);
   color: var(--ink);
+}
+
+.project-card.is-featured h3 {
+  font-size: 18px;
 }
 
 .work-meta {
@@ -856,6 +880,37 @@ main {
 .project-card p {
   font: 14px/1.65 var(--sans);
   color: var(--ink2);
+}
+
+.project-card.is-featured p {
+  font-size: 14.5px;
+  max-width: 72ch;
+}
+
+.release-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--act);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.release-pill {
+  display: inline-block;
+  padding: 3px 7px;
+  background: var(--act);
+  color: var(--act-ink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .tech-tags {
@@ -873,7 +928,7 @@ main {
   color: var(--ink2);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 5px 8px;
 }
 
@@ -886,7 +941,7 @@ main {
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--act);
   text-decoration: none;
 }
 
@@ -924,7 +979,7 @@ main {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--amber);
+  color: var(--act);
   text-decoration: none;
 }
 
@@ -939,7 +994,7 @@ main {
   padding: 0;
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .method-list li {
@@ -964,9 +1019,9 @@ main {
 
 .method-idx {
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
-  color: var(--amber);
+  color: var(--act);
   user-select: none;
 }
 
@@ -975,7 +1030,7 @@ main {
   padding: 22px 24px;
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   display: grid;
   gap: 8px;
 }
@@ -1012,7 +1067,7 @@ main {
 }
 
 .note-item:hover {
-  background: rgba(25, 31, 36, 0.5);
+  background: rgba(27, 29, 33, 0.6);
 }
 
 .note-date {
@@ -1033,7 +1088,7 @@ main {
 }
 
 .note-item:hover .note-title {
-  color: var(--amber);
+  color: var(--act);
 }
 
 .note-summary {
@@ -1046,7 +1101,7 @@ main {
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--act);
   white-space: nowrap;
 }
 
@@ -1055,7 +1110,7 @@ main {
   padding: 28px 30px;
   background: var(--well);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .prose {
@@ -1080,7 +1135,7 @@ main {
   font: 13.5px/1.4 var(--mono);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 1px 5px;
 }
 
@@ -1123,7 +1178,7 @@ main {
 }
 
 .footer-links a:hover {
-  color: var(--amber);
+  color: var(--act);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1171,6 +1226,10 @@ main {
 
   .stat-cell:nth-child(n + 3) {
     border-top: 1px solid var(--grid);
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1243,8 +1302,8 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .project-card.is-featured {
+    padding: 18px;
   }
 
   .note-item {

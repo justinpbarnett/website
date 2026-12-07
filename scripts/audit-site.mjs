@@ -14,20 +14,21 @@ const rssPath = path.join(repoRoot, "rss.xml");
 const rootPages = ["index.html", "benchmarks.html", "writing.html"];
 
 const REQUIRED_TOKENS = [
-  ["--void", "#0C0E10"],
-  ["--well", "#080A0C"],
-  ["--panel", "#13171A"],
-  ["--elev", "#191F24"],
-  ["--line", "#232A30"],
-  ["--bevel", "#313B42"],
-  ["--ret", "#435059"],
-  ["--grid", "#1A2025"],
-  ["--ink", "#E7EAED"],
-  ["--ink2", "#8E99A2"],
-  ["--dim", "#59646D"],
-  ["--amber", "#E5A93C"],
+  ["--void", "#0B0C0E"],
+  ["--well", "#08090B"],
+  ["--panel", "#141517"],
+  ["--elev", "#1B1D21"],
+  ["--line", "#2B2C31"],
+  ["--bevel", "#3A3C44"],
+  ["--ret", "#52545E"],
+  ["--grid", "#1E2026"],
+  ["--ink", "#E7E5DF"],
+  ["--ink2", "#9C9A93"],
+  ["--dim", "#70706E"],
+  ["--act", "#FFD60A"],
+  ["--act-ink", "#0B0C0E"],
   ["--green", "#38B87C"],
-  ["--red", "#D9534F"],
+  ["--red", "#DC143C"],
   ["--bar", "58px"],
 ];
 
@@ -90,6 +91,7 @@ const BLOCKED_PHRASE_HASHES = new Set([
   "da2f1d05a0a8cf53",
   "ccb0219cd9b07672",
   "f27b7f83eba4c795",
+  "a9c8e94db52992f9",
 ]);
 
 const EXTERNAL_SCHEMES = /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/|#)/i;
@@ -189,12 +191,12 @@ function auditStylesheet(failures) {
   for (const [token, expected] of REQUIRED_TOKENS) {
     const re = new RegExp(`${token}\\s*:\\s*${expected}\\b`, "i");
     if (!re.test(css)) {
-      failures.push(`assets/styles.css: missing SOFTWARE.md token ${token}: ${expected}.`);
+      failures.push(`assets/styles.css: missing Pattern 26 token ${token}: ${expected}.`);
     }
   }
 
-  if (/#ffd60a\b/i.test(css)) {
-    failures.push("assets/styles.css: found harsh Pattern 26 yellow #FFD60A; use --amber (#E5A93C).");
+  if (/#e5a93c\b/i.test(css)) {
+    failures.push("assets/styles.css: found retired amber #E5A93C; use Pattern 26 Act yellow --act (#FFD60A).");
   }
 
   const radiusRe = /border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:\s*([^;}\n]+)/gi;
@@ -253,10 +255,10 @@ function auditHtmlPage(pageRel, html, failures, isSubpage = false) {
   const hasThemeColor = metas.some(
     (a) =>
       a.get("name")?.toLowerCase() === "theme-color" &&
-      a.get("content")?.toUpperCase() === "#0C0E10",
+      a.get("content")?.toUpperCase() === "#0B0C0E",
   );
   if (!hasThemeColor) {
-    failures.push(`${pageRel}: missing <meta name="theme-color" content="#0C0E10" />.`);
+    failures.push(`${pageRel}: missing <meta name="theme-color" content="#0B0C0E" />.`);
   }
 
   for (const prop of REQUIRED_OG_PROPS) {
@@ -286,8 +288,8 @@ function auditHtmlPage(pageRel, html, failures, isSubpage = false) {
   if (/<style\b/i.test(html)) {
     failures.push(`${pageRel}: found inline <style> block; keep styles in assets/styles.css.`);
   }
-  if (/#ffd60a\b/i.test(html)) {
-    failures.push(`${pageRel}: found #FFD60A; use SOFTWARE.md amber #E5A93C.`);
+  if (/#e5a93c\b/i.test(html)) {
+    failures.push(`${pageRel}: found retired amber #E5A93C; use Pattern 26 Act yellow #FFD60A.`);
   }
   if (/<fieldset\b/i.test(html)) {
     failures.push(`${pageRel}: found <fieldset>; use clean .panel cards instead.`);
@@ -417,5 +419,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  "Website audit PASSED: OPSEC clean, SOFTWARE.md tokens verified, 1200x630 OG card wired across all pages, benchmarks.json & rss.xml valid, 0 broken local links.",
+  "Website audit PASSED: OPSEC clean, Pattern 26 Act yellow (#FFD60A) tokens verified, 1200x630 OG card wired across all pages, benchmarks.json & rss.xml valid, 0 broken local links.",
 );

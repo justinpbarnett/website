@@ -109,7 +109,7 @@ function renderFullBenchmarks(data) {
               <div class="ledger-metrics">
                 <div class="ledger-kv">
                   <span class="ledger-k">Median wall</span>
-                  <span class="ledger-v${isTop ? " is-amber" : ""}">${run.median_wall_s}s</span>
+                  <span class="ledger-v${isTop ? " is-act" : ""}">${run.median_wall_s}s</span>
                 </div>
                 <div class="ledger-kv">
                   <span class="ledger-k">Total wall</span>
@@ -228,7 +228,7 @@ function renderPostPage(post) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0C0E10" />
+    <meta name="theme-color" content="#0B0C0E" />
     <title>${escHtml(post.title)} - Justin Barnett</title>
     <meta name="description" content="${escHtml(post.summary)}" />
     <link rel="canonical" href="${canonical}" />

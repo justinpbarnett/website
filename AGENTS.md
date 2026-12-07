@@ -11,7 +11,7 @@ node scripts/audit-site.mjs
 
 ## Design & checks
 
-- Visual standard: `SOFTWARE.md` dark slate-charcoal foundation (`#0C0E10` / `#13171A`, `#E5A93C` amber, `58px` header, 1 focal `.brk` panel per page) paired with subtle Pattern 26 §4.1 dot-lattice and dot-strip data accents.
+- Visual standard: Pattern 26 dark ground (`#0B0C0E` / `#141517`, Act yellow `#FFD60A` <10% of surface with `#0B0C0E` dark ink on yellow fills) combined with calm `SOFTWARE.md` layout spacing (`58px` header, 1 focal `.brk` panel per page) and §4.1 dot-lattice / dot-strip accents.
 - `scripts/audit-site.mjs` must pass with 0 errors before commit or deploy (includes automated OPSEC checks, OG `1200x630` verification, and broken-link detection).
 
 ## Deploy
