@@ -239,7 +239,7 @@ function renderPostPage(post) {
     <meta property="og:image" content="${SITE_URL}/assets/og-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Justin Barnett — Better harnesses for local AI on a 24 GB RTX 3090" />
+    <meta property="og:image:alt" content="Justin Barnett: Better harnesses for local AI on a 24 GB RTX 3090" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escHtml(post.title)} - Justin Barnett" />
     <meta name="twitter:description" content="${escHtml(post.summary)}" />

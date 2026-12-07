@@ -1,10 +1,22 @@
 (() => {
-  const escHtml = (value) =>
-    String(value ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+  const el = (tag, attrs = {}, children = []) => {
+    const node = document.createElement(tag);
+    for (const [key, val] of Object.entries(attrs)) {
+      if (val === undefined || val === null || val === false) continue;
+      if (key === "className") {
+        node.className = val;
+      } else if (key === "text") {
+        node.textContent = String(val);
+      } else {
+        node.setAttribute(key, String(val));
+      }
+    }
+    for (const child of children) {
+      if (child === undefined || child === null || child === false) continue;
+      node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+    }
+    return node;
+  };
 
   const fallbackCopy = (text) => {
     const textarea = document.createElement("textarea");
@@ -35,116 +47,140 @@
     }
   };
 
-  const renderDotStrip = (passed, total, emphasize) => {
+  const buildDotStrip = (passed, total, emphasize) => {
     const pips = [];
     for (let i = 0; i < total; i += 1) {
-      const cls = i < passed ? (emphasize ? "dot-pip is-on" : "dot-pip is-on-muted") : "dot-pip is-off";
-      pips.push(`<span class="${cls}"></span>`);
+      const cls =
+        i < passed ? (emphasize ? "dot-pip is-on" : "dot-pip is-on-muted") : "dot-pip is-off";
+      pips.push(el("span", { className: cls }));
     }
-    return `<span class="dot-strip" role="img" aria-label="${passed} of ${total} passed">${pips.join("")}</span>`;
+    return el(
+      "span",
+      { className: "dot-strip", role: "img", "aria-label": `${passed} of ${total} passed` },
+      pips,
+    );
   };
 
-  const renderFeaturedRows = (data) =>
+  const buildFeaturedRows = (data) =>
     data.runs
       .filter((run) => run.featured)
       .map((run, idx) => {
         const isTop = idx === 0;
-        const badge = run.badge
-          ? `<span class="bench-badge${isTop ? " is-primary" : ""}">${escHtml(run.badge)}</span>`
-          : "";
-        return `<article class="bench-row">
-          <div class="bench-id">
-            <div class="bench-stack">
-              <span class="bench-runtime">${escHtml(run.runtime)}</span>
-              <span class="bench-quant">${escHtml(run.quant)}</span>
-              ${badge}
-            </div>
-            <div class="bench-sub">${escHtml(run.model)} &middot; ${escHtml(run.kv_cache)} KV &middot; ${run.timeouts} timeout${run.timeouts === 1 ? "" : "s"}</div>
-          </div>
-          <div class="bench-pass">
-            <div class="bench-pass-top">
-              <span class="bench-num${isTop ? " is-best" : ""}">${run.passed}/${run.total}</span>
-              <span class="sect">${run.pass_rate_pct.toFixed(1)}%</span>
-            </div>
-            ${renderDotStrip(run.passed, run.total, isTop)}
-          </div>
-          <div class="bench-metric">
-            <span class="bench-metric-label">Median wall</span>
-            <span class="bench-metric-val">${run.median_wall_s}s</span>
-          </div>
-          <div class="bench-metric">
-            <span class="bench-metric-label">Tokens / task</span>
-            <span class="bench-metric-val">${run.median_tokens_k}K</span>
-          </div>
-          <a href="${escHtml(run.x_url)}" target="_blank" rel="noopener noreferrer" class="bench-link">X run &nearr;</a>
-        </article>`;
-      })
-      .join("");
+        const stackChildren = [
+          el("span", { className: "bench-runtime", text: run.runtime }),
+          el("span", { className: "bench-quant", text: run.quant }),
+        ];
+        if (run.badge) {
+          stackChildren.push(
+            el("span", {
+              className: isTop ? "bench-badge is-primary" : "bench-badge",
+              text: run.badge,
+            }),
+          );
+        }
 
-  const renderLedgerCards = (data) =>
-    data.runs
-      .map((run, idx) => {
-        const isTop = idx === 0;
-        const badge = run.badge
-          ? `<span class="bench-badge${isTop ? " is-primary" : ""}">${escHtml(run.badge)}</span>`
-          : "";
-        const timeoutCls = run.timeouts === 0 ? " is-green" : run.timeouts >= 3 ? " is-red" : "";
-        const totalWall = `${run.total_task_wall_s.toLocaleString("en-US")}s sum`;
-        const tokLabel = run.tok_s_4slot
-          ? `${run.tok_s_4slot} tok/s (4-slot)`
-          : run.batch_wall_min
-            ? `${run.batch_wall_min}m batch wall`
-            : "$0.00 API";
-        return `<article class="ledger-card">
-          <div class="ledger-head">
-            <div class="ledger-title-group">
-              <h3>${escHtml(run.runtime)} + ${escHtml(run.quant)}</h3>
-              <span class="chip">${escHtml(run.model)}</span>
-              <span class="chip">${escHtml(run.kv_cache)} KV</span>
-              ${badge}
-            </div>
-            <span class="bench-date">${escHtml(run.date)}</span>
-          </div>
-          <div class="bench-pass">
-            <div class="bench-pass-top">
-              <span class="bench-num${isTop ? " is-best" : ""}">${run.passed}/${run.total} verified (${run.pass_rate_pct.toFixed(1)}%)</span>
-              <span class="sect">${escHtml(tokLabel)}</span>
-            </div>
-            ${renderDotStrip(run.passed, run.total, isTop)}
-          </div>
-          <div class="ledger-metrics">
-            <div class="ledger-kv">
-              <span class="ledger-k">Median wall</span>
-              <span class="ledger-v${isTop ? " is-act" : ""}">${run.median_wall_s}s</span>
-            </div>
-            <div class="ledger-kv">
-              <span class="ledger-k">Total wall</span>
-              <span class="ledger-v">${escHtml(totalWall)}</span>
-            </div>
-            <div class="ledger-kv">
-              <span class="ledger-k">Median tokens</span>
-              <span class="ledger-v">${run.median_tokens_k}K</span>
-            </div>
-            <div class="ledger-kv">
-              <span class="ledger-k">Prefix cache</span>
-              <span class="ledger-v">${run.cache_hit_pct.toFixed(1)}%</span>
-            </div>
-            <div class="ledger-kv">
-              <span class="ledger-k">Timeouts</span>
-              <span class="ledger-v${timeoutCls}">${run.timeouts}</span>
-            </div>
-            <div class="ledger-kv">
-              <span class="ledger-k">API cost</span>
-              <span class="ledger-v">$0.00</span>
-            </div>
-          </div>
-          <div class="ledger-foot">
-            <p class="ledger-note">${escHtml(run.note)}</p>
-            <a href="${escHtml(run.x_url)}" target="_blank" rel="noopener noreferrer" class="bench-link">${escHtml(run.x_label)} &nearr;</a>
-          </div>
-        </article>`;
-      })
-      .join("");
+        const timeoutWord = run.timeouts === 1 ? "timeout" : "timeouts";
+        const subText = `${run.model} \u00b7 ${run.kv_cache} KV \u00b7 ${run.timeouts} ${timeoutWord}`;
+
+        return el("article", { className: "bench-row" }, [
+          el("div", { className: "bench-id" }, [
+            el("div", { className: "bench-stack" }, stackChildren),
+            el("div", { className: "bench-sub", text: subText }),
+          ]),
+          el("div", { className: "bench-pass" }, [
+            el("div", { className: "bench-pass-top" }, [
+              el("span", {
+                className: isTop ? "bench-num is-best" : "bench-num",
+                text: `${run.passed}/${run.total}`,
+              }),
+              el("span", { className: "sect", text: `${run.pass_rate_pct.toFixed(1)}%` }),
+            ]),
+            buildDotStrip(run.passed, run.total, isTop),
+          ]),
+          el("div", { className: "bench-metric" }, [
+            el("span", { className: "bench-metric-label", text: "Median wall" }),
+            el("span", { className: "bench-metric-val", text: `${run.median_wall_s}s` }),
+          ]),
+          el("div", { className: "bench-metric" }, [
+            el("span", { className: "bench-metric-label", text: "Tokens / task" }),
+            el("span", { className: "bench-metric-val", text: `${run.median_tokens_k}K` }),
+          ]),
+          el("a", {
+            href: run.x_url,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "bench-link",
+            text: "X run \u2197",
+          }),
+        ]);
+      });
+
+  const buildLedgerCards = (data) =>
+    data.runs.map((run, idx) => {
+      const isTop = idx === 0;
+      const timeoutCls = run.timeouts === 0 ? " is-green" : run.timeouts >= 3 ? " is-red" : "";
+      const totalWall = `${run.total_task_wall_s.toLocaleString("en-US")}s sum`;
+      const tokLabel = run.tok_s_4slot
+        ? `${run.tok_s_4slot} tok/s (4-slot)`
+        : run.batch_wall_min
+          ? `${run.batch_wall_min}m batch wall`
+          : "$0.00 API";
+
+      const titleChildren = [
+        el("h3", { text: `${run.runtime} + ${run.quant}` }),
+        el("span", { className: "chip", text: run.model }),
+        el("span", { className: "chip", text: `${run.kv_cache} KV` }),
+      ];
+      if (run.badge) {
+        titleChildren.push(
+          el("span", {
+            className: isTop ? "bench-badge is-primary" : "bench-badge",
+            text: run.badge,
+          }),
+        );
+      }
+
+      const kv = (label, value, extraCls = "") =>
+        el("div", { className: "ledger-kv" }, [
+          el("span", { className: "ledger-k", text: label }),
+          el("span", { className: `ledger-v${extraCls}`, text: value }),
+        ]);
+
+      return el("article", { className: "ledger-card" }, [
+        el("div", { className: "ledger-head" }, [
+          el("div", { className: "ledger-title-group" }, titleChildren),
+          el("span", { className: "bench-date", text: run.date }),
+        ]),
+        el("div", { className: "bench-pass" }, [
+          el("div", { className: "bench-pass-top" }, [
+            el("span", {
+              className: isTop ? "bench-num is-best" : "bench-num",
+              text: `${run.passed}/${run.total} verified (${run.pass_rate_pct.toFixed(1)}%)`,
+            }),
+            el("span", { className: "sect", text: tokLabel }),
+          ]),
+          buildDotStrip(run.passed, run.total, isTop),
+        ]),
+        el("div", { className: "ledger-metrics" }, [
+          kv("Median wall", `${run.median_wall_s}s`, isTop ? " is-act" : ""),
+          kv("Total wall", totalWall),
+          kv("Median tokens", `${run.median_tokens_k}K`),
+          kv("Prefix cache", `${run.cache_hit_pct.toFixed(1)}%`),
+          kv("Timeouts", String(run.timeouts), timeoutCls),
+          kv("API cost", "$0.00"),
+        ]),
+        el("div", { className: "ledger-foot" }, [
+          el("p", { className: "ledger-note", text: run.note }),
+          el("a", {
+            href: run.x_url,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "bench-link",
+            text: `${run.x_label} \u2197`,
+          }),
+        ]),
+      ]);
+    });
 
   const buildBenchMarkdown = (data) => {
     const lines = [
@@ -174,11 +210,11 @@
       const response = await fetch("data/benchmarks.json", { cache: "no-store" });
       if (!response.ok) return;
       cachedData = await response.json();
-      if (featuredMount) featuredMount.innerHTML = renderFeaturedRows(cachedData);
-      if (ledgerMount) ledgerMount.innerHTML = renderLedgerCards(cachedData);
+      if (featuredMount) featuredMount.replaceChildren(...buildFeaturedRows(cachedData));
+      if (ledgerMount) ledgerMount.replaceChildren(...buildLedgerCards(cachedData));
       window.buildBenchMarkdown = () => buildBenchMarkdown(cachedData);
     } catch {
-      // Static pre-rendered HTML remains intact if fetch is unavailable (e.g. file://).
+      // Static pre-rendered HTML remains intact if fetch is unavailable.
     }
   };
 

@@ -16,14 +16,17 @@ jobs:
       - name: Sync static benchmark and writing fragments
         run: node scripts/build.mjs
 
-      - name: Run OPSEC and site hygiene audit
+      - name: Run audit gate negative self-tests
+        run: node scripts/audit-site.mjs --self-test
+
+      - name: Run mechanical lint, prose, security, and OPSEC audit
         run: node scripts/audit-site.mjs
 
       - name: Prepare deploy directory
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp index.html benchmarks.html writing.html rss.xml dist/
+          cp index.html benchmarks.html writing.html rss.xml _headers dist/
           [ -f robots.txt ] && cp robots.txt dist/
           [ -f sitemap.xml ] && cp sitemap.xml dist/
           cp -R assets data dist/

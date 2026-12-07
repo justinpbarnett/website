@@ -1,17 +1,13 @@
 #!/usr/bin/env node
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
-const cssPath = path.join(repoRoot, "assets", "styles.css");
-const jsPath = path.join(repoRoot, "assets", "site.js");
-const ogPath = path.join(repoRoot, "assets", "og-card.png");
-const benchPath = path.join(repoRoot, "data", "benchmarks.json");
-const rssPath = path.join(repoRoot, "rss.xml");
-const rootPages = ["index.html", "benchmarks.html", "writing.html"];
+const defaultRepoRoot = path.resolve(__dirname, "..");
+const ROOT_PAGES = ["index.html", "benchmarks.html", "writing.html"];
 
 const REQUIRED_TOKENS = [
   ["--void", "#0B0C0E"],
@@ -50,11 +46,65 @@ const REQUIRED_TWITTER_NAMES = [
   "twitter:image",
 ];
 
+const REQUIRED_SECURITY_HEADERS = [
+  { label: "Content-Security-Policy", re: /^\s*Content-Security-Policy\s*:\s*.+$/im },
+  { label: "X-Content-Type-Options: nosniff", re: /^\s*X-Content-Type-Options\s*:\s*nosniff\s*$/im },
+  { label: "X-Frame-Options: DENY", re: /^\s*X-Frame-Options\s*:\s*DENY\s*$/im },
+  {
+    label: "Referrer-Policy: strict-origin-when-cross-origin",
+    re: /^\s*Referrer-Policy\s*:\s*strict-origin-when-cross-origin\s*$/im,
+  },
+  { label: "Permissions-Policy", re: /^\s*Permissions-Policy\s*:\s*.+$/im },
+];
+
+const PROSE_RULES = [
+  { label: "em-dash", re: /\u2014|&mdash;|&#8212;|&#x2014;/i },
+  { label: "decorative emoji", re: /\p{Emoji_Presentation}/u },
+  {
+    label: "AI-slop vocabulary",
+    re: /\b(?:delve|tapestry|testament|pivotal|crucial|showcase|underscore|fostering|vibrant|game-changer|synergy|elevate|unlock)\b/i,
+  },
+  {
+    label: "AI-slop phrase",
+    re: /\b(?:it is important to note|let's dive in|at its core)\b/i,
+  },
+  {
+    label: 'AI-slop contrast ("not just ... but")',
+    re: /\bnot just\b[^.!?\n]{1,80}\bbut\b/i,
+  },
+];
+
+const JS_SMELL_RULES = [
+  { label: "eval()", re: /\beval\s*\(/ },
+  { label: "new Function()", re: /\bnew\s+Function\s*\(/ },
+  { label: "document.write()", re: /\bdocument\.write\s*\(/ },
+  { label: "unsafe .innerHTML assignment", re: /\.innerHTML\s*=/ },
+  { label: "unsafe .outerHTML assignment", re: /\.outerHTML\s*=/ },
+  { label: "unsafe insertAdjacentHTML()", re: /\.insertAdjacentHTML\s*\(/ },
+  { label: "console.log()", re: /\bconsole\.log\s*\(/ },
+  { label: "debugger statement", re: /\bdebugger\b/ },
+  { label: "legacy var declaration", re: /\bvar\s+[A-Za-z_$]/ },
+  { label: "TODO/FIXME comment", re: /\b(?:TODO|FIXME)\b/ },
+];
+
+const SECRET_RULES = [
+  { label: "AWS access key", re: /\bAKIA[0-9A-Z]{16}\b/ },
+  { label: "GitHub token", re: /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/ },
+  { label: "API secret key (sk-...)", re: /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}\b/ },
+  { label: "Slack token", re: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/ },
+  { label: "PEM private key", re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+  { label: "hardcoded Bearer token", re: /\bBearer\s+[A-Za-z0-9._-]{20,}\b/ },
+  { label: "hardcoded api_key literal", re: /\bapi[_-]?key\s*[:=]\s*["'][A-Za-z0-9_-]{16,}["']/i },
+];
+
 const STRUCTURAL_OPSEC_RULES = [
   { label: "local macOS path", re: /\/Users\/[^\s"'<>]+/i },
   { label: "local Windows path", re: /[A-Z]:\\Users\\[^\s"'<>]+/i },
   { label: "private Tailscale hostname", re: /\.ts\.net\b/i },
   { label: "CGNAT/Tailscale IP", re: /\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/ },
+  { label: "private RFC1918 IP (10.x)", re: /\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/ },
+  { label: "private RFC1918 IP (192.168.x)", re: /\b192\.168\.\d{1,3}\.\d{1,3}\b/ },
+  { label: "private RFC1918 IP (172.16-31.x)", re: /\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b/ },
   { label: "Tailscale reference", re: /\btailscale\b/i },
   { label: "CVE identifier", re: /\bcve-\d{4}-\d+\b/i },
   { label: "embargo reference", re: /\bembargo(?:ed|es)?\b/i },
@@ -64,7 +114,7 @@ const STRUCTURAL_OPSEC_RULES = [
 ];
 
 // One-way SHA-256 (first 16 hex chars) of salted lowercase 1-3 word phrases
-// covering private employer, internal tool, embargoed, and retired job-hunt terms.
+// covering private employer, internal tool, embargoed, competition, and retired job-hunt terms.
 const BLOCKED_PHRASE_HASHES = new Set([
   "b20f249a802f7ce3",
   "9b1ca9eb14fc30d7",
@@ -96,6 +146,7 @@ const BLOCKED_PHRASE_HASHES = new Set([
 
 const EXTERNAL_SCHEMES = /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/|#)/i;
 const TEXT_EXTENSIONS = new Set([".html", ".css", ".js", ".mjs", ".json", ".xml", ".svg", ".md", ".yml", ".yaml"]);
+const PROSE_EXTENSIONS = new Set([".html", ".md", ".json", ".xml"]);
 
 const stripCssComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "");
 const stripHtmlComments = (src) => src.replace(/<!--[\s\S]*?-->/g, "");
@@ -125,44 +176,83 @@ function collectTextFiles(dir, out = []) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       collectTextFiles(full, out);
-    } else if (entry.isFile() && TEXT_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+    } else if (entry.isFile() && (TEXT_EXTENSIONS.has(path.extname(entry.name).toLowerCase()) || entry.name === "_headers")) {
       out.push(full);
     }
   }
   return out;
 }
 
-function auditOpsec(failures) {
-  const files = collectTextFiles(repoRoot);
-  for (const fullPath of files) {
-    const rel = path.relative(repoRoot, fullPath);
-    if (rel === path.join("scripts", "audit-site.mjs")) continue;
-
-    const raw = fs.readFileSync(fullPath, "utf8");
-    const lines = raw.split(/\r?\n/);
-
-    for (let i = 0; i < lines.length; i += 1) {
-      const line = lines[i];
-      for (const rule of STRUCTURAL_OPSEC_RULES) {
-        if (rule.re.test(line)) {
-          failures.push(`OPSEC [${rel}:${i + 1}]: matched forbidden ${rule.label}.`);
-        }
+function auditProseText(label, raw, failures) {
+  const lines = raw.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    for (const rule of PROSE_RULES) {
+      if (rule.re.test(line)) {
+        failures.push(`PROSE [${label}:${i + 1}]: matched forbidden ${rule.label}.`);
       }
+    }
+  }
+}
 
-      const tokens = line.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) ?? [];
-      for (let t = 0; t < tokens.length; t += 1) {
-        for (let n = 1; n <= 3 && t + n <= tokens.length; n += 1) {
-          const phrase = tokens.slice(t, t + n).join(" ");
-          if (BLOCKED_PHRASE_HASHES.has(hashPhrase(phrase))) {
-            failures.push(`OPSEC [${rel}:${i + 1}]: matched blocked sensitive term at token ${t + 1}.`);
-          }
+function auditSecurityAndOpsecText(label, raw, failures, blockedHashes = BLOCKED_PHRASE_HASHES) {
+  const lines = raw.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    for (const rule of SECRET_RULES) {
+      if (rule.re.test(line)) {
+        failures.push(`SECRET [${label}:${i + 1}]: matched possible ${rule.label}.`);
+      }
+    }
+    for (const rule of STRUCTURAL_OPSEC_RULES) {
+      if (rule.re.test(line)) {
+        failures.push(`OPSEC [${label}:${i + 1}]: matched forbidden ${rule.label}.`);
+      }
+    }
+    const tokens = line.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) ?? [];
+    for (let t = 0; t < tokens.length; t += 1) {
+      for (let n = 1; n <= 3 && t + n <= tokens.length; n += 1) {
+        const phrase = tokens.slice(t, t + n).join(" ");
+        if (blockedHashes.has(hashPhrase(phrase))) {
+          failures.push(`OPSEC [${label}:${i + 1}]: matched blocked sensitive term at token ${t + 1}.`);
         }
       }
     }
   }
 }
 
-function auditOgCard(failures) {
+function auditAllTextFiles(repoRoot, failures, blockedHashes) {
+  const files = collectTextFiles(repoRoot);
+  for (const fullPath of files) {
+    const rel = path.relative(repoRoot, fullPath);
+    if (rel === path.join("scripts", "audit-site.mjs")) continue;
+
+    const raw = fs.readFileSync(fullPath, "utf8");
+    auditSecurityAndOpsecText(rel, raw, failures, blockedHashes);
+
+    const ext = path.extname(fullPath).toLowerCase();
+    if (PROSE_EXTENSIONS.has(ext) && rel !== "CLAUDE.md" && rel !== "AGENTS.md") {
+      auditProseText(rel, raw, failures);
+    }
+  }
+}
+
+function auditSecurityHeaders(repoRoot, failures) {
+  const headersPath = path.join(repoRoot, "_headers");
+  if (!fs.existsSync(headersPath)) {
+    failures.push("Missing Cloudflare Pages _headers security file.");
+    return;
+  }
+  const content = fs.readFileSync(headersPath, "utf8");
+  for (const directive of REQUIRED_SECURITY_HEADERS) {
+    if (!directive.re.test(content)) {
+      failures.push(`_headers: missing required security directive "${directive.label}".`);
+    }
+  }
+}
+
+function auditOgCard(repoRoot, failures) {
+  const ogPath = path.join(repoRoot, "assets", "og-card.png");
   if (!fs.existsSync(ogPath)) {
     failures.push("Missing assets/og-card.png (1200x630 Pattern 26 OG image).");
     return;
@@ -180,13 +270,22 @@ function auditOgCard(failures) {
   }
 }
 
-function auditStylesheet(failures) {
+function auditStylesheet(repoRoot, failures) {
+  const cssPath = path.join(repoRoot, "assets", "styles.css");
   if (!fs.existsSync(cssPath)) {
     failures.push("Missing shared stylesheet assets/styles.css.");
     return;
   }
 
-  const css = stripCssComments(fs.readFileSync(cssPath, "utf8"));
+  const rawCss = fs.readFileSync(cssPath, "utf8");
+  if (/\b(?:TODO|FIXME)\b/.test(rawCss)) {
+    failures.push("assets/styles.css: found TODO/FIXME marker in shipped stylesheet.");
+  }
+  if (/url\(\s*["']?http:\/\//i.test(rawCss)) {
+    failures.push("assets/styles.css: found mixed-content http:// asset URL.");
+  }
+
+  const css = stripCssComments(rawCss);
 
   for (const [token, expected] of REQUIRED_TOKENS) {
     const re = new RegExp(`${token}\\s*:\\s*${expected}\\b`, "i");
@@ -218,7 +317,7 @@ function auditStylesheet(failures) {
   }
 }
 
-function auditLocalLinks(pageRel, html, failures) {
+function auditLocalLinks(repoRoot, pageRel, html, failures) {
   const pageDir = path.dirname(path.join(repoRoot, pageRel));
   for (const [, attr, dq, sq] of html.matchAll(/\b(href|src)\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) {
     const target = (dq ?? sq ?? "").trim();
@@ -232,10 +331,17 @@ function auditLocalLinks(pageRel, html, failures) {
   }
 }
 
-function auditHtmlPage(pageRel, html, failures, isSubpage = false) {
+function auditHtmlPage(repoRoot, pageRel, rawHtml, failures, isSubpage = false) {
+  if (/\b(?:TODO|FIXME)\b/.test(rawHtml)) {
+    failures.push(`${pageRel}: found TODO/FIXME marker in shipped HTML.`);
+  }
+
+  const html = stripHtmlComments(rawHtml);
   const links = findTags(html, "link");
   const metas = findTags(html, "meta");
   const anchors = findTags(html, "a");
+  const imgs = findTags(html, "img");
+  const scripts = findTags(html, "script");
   const prefix = isSubpage ? "../" : "";
 
   const hasStylesheet = links.some(
@@ -303,6 +409,45 @@ function auditHtmlPage(pageRel, html, failures, isSubpage = false) {
     failures.push(`${pageRel}: found IntersectionObserver scroll-hide script; render immediately on first load.`);
   }
 
+  // Inline event handler check (CSP + XSS hygiene)
+  for (const [match] of html.matchAll(/<[a-z][^>]*\s(on[a-z]+)\s*=/gi)) {
+    failures.push(`${pageRel}: found forbidden inline event handler (${match.slice(0, 60)}).`);
+  }
+
+  // target="_blank" must include rel="noopener noreferrer"
+  for (const a of anchors) {
+    if (a.get("target")?.toLowerCase() === "_blank") {
+      const relTokens = new Set((a.get("rel") ?? "").toLowerCase().split(/\s+/).filter(Boolean));
+      if (!relTokens.has("noopener") || !relTokens.has("noreferrer")) {
+        failures.push(
+          `${pageRel}: target="_blank" link (${a.get("href") ?? "?"}) missing rel="noopener noreferrer".`,
+        );
+      }
+    }
+  }
+
+  // Every <img> must have a non-empty alt attribute and no http:// mixed content
+  for (const img of imgs) {
+    if (!img.has("alt") || !img.get("alt")?.trim()) {
+      failures.push(`${pageRel}: <img> (${img.get("src") ?? "?"}) missing non-empty alt attribute.`);
+    }
+    if (/^http:\/\//i.test(img.get("src") ?? "")) {
+      failures.push(`${pageRel}: mixed-content http:// image src (${img.get("src")}).`);
+    }
+  }
+
+  for (const script of scripts) {
+    if (/^http:\/\//i.test(script.get("src") ?? "")) {
+      failures.push(`${pageRel}: mixed-content http:// script src (${script.get("src")}).`);
+    }
+  }
+
+  for (const link of links) {
+    if (/^http:\/\//i.test(link.get("href") ?? "")) {
+      failures.push(`${pageRel}: mixed-content http:// link href (${link.get("href")}).`);
+    }
+  }
+
   const brkTags = [...html.matchAll(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].filter(
     ([, dq, sq]) => /\bbrk\b/.test(dq ?? sq ?? ""),
   );
@@ -323,10 +468,11 @@ function auditHtmlPage(pageRel, html, failures, isSubpage = false) {
     }
   }
 
-  auditLocalLinks(pageRel, html, failures);
+  auditLocalLinks(repoRoot, pageRel, html, failures);
 }
 
-function auditBenchmarksData(failures) {
+function auditBenchmarksData(repoRoot, failures) {
+  const benchPath = path.join(repoRoot, "data", "benchmarks.json");
   if (!fs.existsSync(benchPath)) {
     failures.push("Missing data/benchmarks.json.");
     return;
@@ -354,7 +500,8 @@ function auditBenchmarksData(failures) {
   }
 }
 
-function auditRss(failures) {
+function auditRss(repoRoot, failures) {
+  const rssPath = path.join(repoRoot, "rss.xml");
   if (!fs.existsSync(rssPath)) {
     failures.push("Missing rss.xml.");
     return;
@@ -367,57 +514,308 @@ function auditRss(failures) {
   }
 }
 
-function auditSiteJs(failures) {
+function auditShippedJs(repoRoot, failures) {
+  const assetsDir = path.join(repoRoot, "assets");
+  const jsPath = path.join(assetsDir, "site.js");
   if (!fs.existsSync(jsPath)) {
     failures.push("Missing assets/site.js.");
     return;
   }
-  const js = fs.readFileSync(jsPath, "utf8");
-  if (/IntersectionObserver/i.test(js)) {
-    failures.push("assets/site.js: do not hide sections with IntersectionObserver.");
+
+  for (const entry of fs.readdirSync(assetsDir)) {
+    if (!entry.endsWith(".js") && !entry.endsWith(".mjs")) continue;
+    const rel = path.join("assets", entry);
+    const js = fs.readFileSync(path.join(assetsDir, entry), "utf8");
+    const lines = js.split(/\r?\n/);
+
+    if (/IntersectionObserver/i.test(js)) {
+      failures.push(`${rel}: do not hide sections with IntersectionObserver.`);
+    }
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      for (const rule of JS_SMELL_RULES) {
+        if (rule.re.test(line)) {
+          failures.push(`JS [${rel}:${i + 1}]: disallowed ${rule.label}.`);
+        }
+      }
+    }
   }
-  if (!js.includes("data/benchmarks.json")) {
+
+  const siteJs = fs.readFileSync(jsPath, "utf8");
+  if (!siteJs.includes("data/benchmarks.json")) {
     failures.push("assets/site.js: expected data/benchmarks.json integration.");
   }
 }
 
-const failures = [];
+function auditSite(repoRoot, options = {}) {
+  const blockedHashes = options.blockedHashes ?? BLOCKED_PHRASE_HASHES;
+  const failures = [];
 
-auditOpsec(failures);
-auditOgCard(failures);
-auditStylesheet(failures);
-auditBenchmarksData(failures);
-auditRss(failures);
-auditSiteJs(failures);
+  auditAllTextFiles(repoRoot, failures, blockedHashes);
+  auditSecurityHeaders(repoRoot, failures);
+  auditOgCard(repoRoot, failures);
+  auditStylesheet(repoRoot, failures);
+  auditBenchmarksData(repoRoot, failures);
+  auditRss(repoRoot, failures);
+  auditShippedJs(repoRoot, failures);
 
-for (const page of rootPages) {
-  const full = path.join(repoRoot, page);
+  for (const page of ROOT_PAGES) {
+    const full = path.join(repoRoot, page);
+    if (!fs.existsSync(full)) {
+      failures.push(`Missing required root page ${page}.`);
+      continue;
+    }
+    const rawHtml = fs.readFileSync(full, "utf8");
+    auditHtmlPage(repoRoot, page, rawHtml, failures, false);
+  }
+
+  const writingDir = path.join(repoRoot, "writing");
+  if (fs.existsSync(writingDir)) {
+    for (const name of fs.readdirSync(writingDir)) {
+      if (!name.endsWith(".html")) continue;
+      const rel = path.join("writing", name);
+      const rawHtml = fs.readFileSync(path.join(writingDir, name), "utf8");
+      auditHtmlPage(repoRoot, rel, rawHtml, failures, true);
+    }
+  }
+
+  return failures;
+}
+
+function copyFixture(srcDir, dstDir) {
+  fs.cpSync(srcDir, dstDir, {
+    recursive: true,
+    filter: (src) => {
+      const base = path.basename(src);
+      return base !== ".git" && base !== "node_modules" && base !== "dist";
+    },
+  });
+}
+
+function runSelfTests(sourceRoot) {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "site-audit-selftest-"));
+  const testHashes = new Set([...BLOCKED_PHRASE_HASHES, hashPhrase("canary opsec token")]);
+
+  const cases = [
+    {
+      name: "em-dash literal in HTML",
+      expect: /PROSE \[index\.html:\d+\]: matched forbidden em-dash/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("zero hype.", "zero \u2014 hype."));
+      },
+    },
+    {
+      name: "em-dash HTML entity (&mdash;)",
+      expect: /PROSE \[index\.html:\d+\]: matched forbidden em-dash/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("zero hype.", "zero &mdash; hype."));
+      },
+    },
+    {
+      name: "AI-slop vocabulary (delve)",
+      expect: /PROSE \[writing\.html:\d+\]: matched forbidden AI-slop vocabulary/,
+      mutate: (dir) => {
+        const p = path.join(dir, "writing.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("Deep dives", "Let us delve into"));
+      },
+    },
+    {
+      name: 'AI-slop contrast ("not just ... but")',
+      expect: /PROSE \[index\.html:\d+\]: matched forbidden AI-slop contrast/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(
+          p,
+          fs.readFileSync(p, "utf8").replace("zero hype.", "not just fast but reliable."),
+        );
+      },
+    },
+    {
+      name: "decorative emoji in copy",
+      expect: /PROSE \[index\.html:\d+\]: matched forbidden decorative emoji/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("zero hype.", "zero hype \ud83d\ude80."));
+      },
+    },
+    {
+      name: "unsafe .innerHTML assignment in JS",
+      expect: /JS \[assets\/site\.js:\d+\]: disallowed unsafe \.innerHTML assignment/,
+      mutate: (dir) => {
+        const p = path.join(dir, "assets", "site.js");
+        fs.appendFileSync(p, "\ndocument.body.innerHTML = '';\n");
+      },
+    },
+    {
+      name: "disallowed eval/console.log/var/TODO in JS",
+      expect: /JS \[assets\/site\.js:\d+\]: disallowed eval\(\)/,
+      mutate: (dir) => {
+        const p = path.join(dir, "assets", "site.js");
+        fs.appendFileSync(p, "\nvar x = eval('1'); console.log(x); // TODO remove\n");
+      },
+    },
+    {
+      name: "inline onclick handler in HTML",
+      expect: /index\.html: found forbidden inline event handler/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("<main id=\"content\">", "<main id=\"content\" onclick=\"void(0)\">"));
+      },
+    },
+    {
+      name: 'target="_blank" missing rel="noopener noreferrer"',
+      expect: /index\.html: target="_blank" link .* missing rel="noopener noreferrer"/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace('rel="noopener noreferrer"', 'rel="noopener"'));
+      },
+    },
+    {
+      name: "<img> missing alt attribute",
+      expect: /index\.html: <img> .* missing non-empty alt attribute/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace('alt="Halftone RTX 3090 GPU diagram"', 'alt=""'));
+      },
+    },
+    {
+      name: "mixed-content http:// asset URL",
+      expect: /index\.html: mixed-content http:\/\/ image src/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(
+          p,
+          fs.readFileSync(p, "utf8").replace('src="assets/rtx-halftone.svg"', 'src="http://example.com/gpu.svg"'),
+        );
+      },
+    },
+    {
+      name: "broken local link",
+      expect: /index\.html: broken local href="missing-page\.html"/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace('href="benchmarks.html"', 'href="missing-page.html"'));
+      },
+    },
+    {
+      name: "missing _headers file",
+      expect: /Missing Cloudflare Pages _headers security file/,
+      mutate: (dir) => {
+        fs.rmSync(path.join(dir, "_headers"), { force: true });
+      },
+    },
+    {
+      name: "_headers missing X-Frame-Options: DENY",
+      expect: /_headers: missing required security directive "X-Frame-Options: DENY"/,
+      mutate: (dir) => {
+        const p = path.join(dir, "_headers");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace(/X-Frame-Options.*\n?/i, ""));
+      },
+    },
+    {
+      name: "hardcoded secret token",
+      expect: /SECRET \[assets\/site\.js:\d+\]: matched possible GitHub token/,
+      mutate: (dir) => {
+        const p = path.join(dir, "assets", "site.js");
+        fs.appendFileSync(p, `\nconst leaked = "${"ghp_" + "A".repeat(36)}";\n`);
+      },
+    },
+    {
+      name: "OPSEC local path + private IP + Tailscale IP",
+      expect: /OPSEC \[index\.html:\d+\]: matched forbidden local macOS path/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        const bad = `${"/Users/" + "alice/dev"} 100.88.1.2 192.168.1.42`;
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("Atlanta, GA", bad));
+      },
+    },
+    {
+      name: "OPSEC hashed phrase blocklist",
+      expect: /OPSEC \[index\.html:\d+\]: matched blocked sensitive term/,
+      mutate: (dir) => {
+        const p = path.join(dir, "index.html");
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("Atlanta, GA", "canary opsec token"));
+      },
+    },
+  ];
+
+  let passed = 0;
+  const selfTestErrors = [];
+
+  try {
+    // 0. Baseline clean copy must pass with 0 failures
+    const baseDir = path.join(tmpBase, "clean");
+    copyFixture(sourceRoot, baseDir);
+    const baseFailures = auditSite(baseDir, { blockedHashes: testHashes });
+    if (baseFailures.length > 0) {
+      selfTestErrors.push(`Baseline clean copy failed unexpectedly: ${baseFailures.join("; ")}`);
+    }
+
+    for (let i = 0; i < cases.length; i += 1) {
+      const tc = cases[i];
+      const caseDir = path.join(tmpBase, `case-${i}`);
+      copyFixture(sourceRoot, caseDir);
+      tc.mutate(caseDir);
+      const result = auditSite(caseDir, { blockedHashes: testHashes });
+      const matched = result.some((msg) => tc.expect.test(msg));
+      if (!matched) {
+        selfTestErrors.push(
+          `Negative test "${tc.name}" DID NOT catch expected violation (${tc.expect}). Got: ${JSON.stringify(result)}`,
+        );
+      } else {
+        passed += 1;
+      }
+    }
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+
+  if (selfTestErrors.length > 0) {
+    console.error("Audit self-test FAILED:");
+    for (const err of selfTestErrors) console.error(`  - ${err}`);
+    process.exit(1);
+  }
+
+  console.log(`Audit self-test PASSED: baseline clean + ${passed}/${cases.length} negative violation traps verified.`);
+}
+
+function runCheckFile(targetPath) {
+  const full = path.resolve(targetPath);
   if (!fs.existsSync(full)) {
-    failures.push(`Missing required root page ${page}.`);
-    continue;
+    console.error(`File not found: ${full}`);
+    process.exit(1);
   }
-  const html = stripHtmlComments(fs.readFileSync(full, "utf8"));
-  auditHtmlPage(page, html, failures, false);
+  const raw = fs.readFileSync(full, "utf8");
+  const label = path.basename(full);
+  const failures = [];
+  auditSecurityAndOpsecText(label, raw, failures, BLOCKED_PHRASE_HASHES);
+  auditProseText(label, raw, failures);
+  if (failures.length > 0) {
+    console.error(`File audit FAILED for ${full}:`);
+    for (const f of failures) console.error(`  - ${f}`);
+    process.exit(1);
+  }
+  console.log(`File audit PASSED: ${full} (0 prose/AI-tell/secret/OPSEC violations).`);
 }
 
-const writingDir = path.join(repoRoot, "writing");
-if (fs.existsSync(writingDir)) {
-  for (const name of fs.readdirSync(writingDir)) {
-    if (!name.endsWith(".html")) continue;
-    const rel = path.join("writing", name);
-    const html = stripHtmlComments(fs.readFileSync(path.join(writingDir, name), "utf8"));
-    auditHtmlPage(rel, html, failures, true);
+const args = process.argv.slice(2);
+if (args.includes("--self-test")) {
+  runSelfTests(defaultRepoRoot);
+} else if (args[0] === "--check-file" && args[1]) {
+  runCheckFile(args[1]);
+} else {
+  const failures = auditSite(defaultRepoRoot);
+  if (failures.length > 0) {
+    console.error("Website audit FAILED:");
+    for (const failure of failures) {
+      console.error(`  - ${failure}`);
+    }
+    process.exit(1);
   }
+  console.log(
+    "Website audit PASSED: prose/AI-tell clean, JS/HTML hygiene clean, _headers security verified, 0 secrets/OPSEC leaks, Pattern 26 (#FFD60A) tokens verified, 1200x630 OG card wired, benchmarks.json & rss.xml valid.",
+  );
 }
-
-if (failures.length > 0) {
-  console.error("Website audit FAILED:");
-  for (const failure of failures) {
-    console.error(`  - ${failure}`);
-  }
-  process.exit(1);
-}
-
-console.log(
-  "Website audit PASSED: OPSEC clean, Pattern 26 Act yellow (#FFD60A) tokens verified, 1200x630 OG card wired across all pages, benchmarks.json & rss.xml valid, 0 broken local links.",
-);
