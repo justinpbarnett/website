@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Justin Barnett</title>
+    <link>https://justinpbarnett.com/</link>
+    <atom:link href="https://justinpbarnett.com/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Building open-source harnesses for local models. Real 3090 benchmarks, deterministic evals, zero hype.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Why one-size-fits-all harnesses break on 24 GB local models</title>
+      <link>https://x.com/justinpbarnett/status/2129920517066928526</link>
+      <guid isPermaLink="true">https://x.com/justinpbarnett/status/2129920517066928526</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Frontier cloud models want a cage removed; 24 GB local models need tight KV-cache budgets, strict tool schemas, and real test gates.</description>
+    </item>
+    <item>
+      <title>3-way controlled 3090 A/B: Strata + 4-bit UD-IQ4_XS</title>
+      <link>https://x.com/justinpbarnett/status/2129734945044156872</link>
+      <guid isPermaLink="true">https://x.com/justinpbarnett/status/2129734945044156872</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Keeping 4-bit weights kept Strata&apos;s engine speedup without 3-bit token bloat: 10/12 solved, 0 timeouts, 15% faster total wall.</description>
+    </item>
+    <item>
+      <title>Why faster tok/s still finished 23% slower on an RTX 3090</title>
+      <link>https://x.com/justinpbarnett/status/2129716959717556254</link>
+      <guid isPermaLink="true">https://x.com/justinpbarnett/status/2129716959717556254</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <description>On 12 SWE-bench Verified tasks, +43% token bloat from 3-bit weights wiped out a 1.35x raw throughput speedup.</description>
+    </item>
+  </channel>
+</rss>

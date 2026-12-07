@@ -1,44 +1,33 @@
 # Justin Barnett website
 
-Static personal website for `justinpbarnett.com`.
+Static personal website for `justinpbarnett.com` — open-source harnesses for local models, real RTX 3090 benchmarks, and writing.
 
 ## Structure
 
-- `index.html` - about page
-- `work.html` - work and projects page
-- `contact.html` - contact page
-- `resume.html` - printable resume source
-- `Justin_Barnett_Resume.pdf` - downloadable one-page resume
-- `assets/` - shared stylesheet (`styles.css`), helper script (`site.js`), and social preview assets
-- `scripts/audit-site.mjs` - zero-dependency design-token, link, and markup check (`node scripts/audit-site.mjs`)
+- `index.html` — Home: positioning, featured 3090 bench snapshot, selected public work, and contact links
+- `benchmarks.html` — Full RTX 3090 benchmark ledger driven by `data/benchmarks.json` + methodology
+- `writing.html` & `rss.xml` — Essays index, X Article mirrors, published field notes, and RSS 2.0 feed
+- `writing/` — Markdown source files for published essays (`status: published` frontmatter)
+- `data/benchmarks.json` — Single source of truth for measured RTX 3090 benchmark runs and field notes
+- `assets/` — Shared stylesheet (`styles.css`), progressive enhancement script (`site.js`), favicon (`favicon.svg`), halftone GPU mark (`rtx-halftone.svg`), and `1200x630` Pattern 26 OG card (`og-card.png`)
+- `scripts/build.mjs` — Zero-dependency script to sync benchmark fragments, render published `writing/*.md` posts, and regenerate `rss.xml`
+- `scripts/audit-site.mjs` — Automated OPSEC, design-token, OG metadata, data, and broken-link check
+
+## Local workflow
+
+```bash
+node scripts/build.mjs
+node scripts/audit-site.mjs
+```
 
 ## Deployment
 
-This site is deployed with Cloudflare Pages, not Vercel.
-
-Cloudflare Pages project:
-
-- Project name: `justinpbarnett`
-- Production domains: `justinpbarnett.com`, `justinpbarnett.pages.dev`
-
-Deploy with Wrangler from the repo root:
-
-```bash
-wrangler pages deploy . --project-name justinpbarnett --branch main --commit-dirty=true
-```
-
-If you want to avoid uploading local tool/cache directories, deploy a clean temp directory instead:
+Deployed with Cloudflare Pages via Wrangler (`justinpbarnett` project, `justinpbarnett.com`).
 
 ```bash
 tmp=$(mktemp -d)
-cp index.html contact.html work.html resume.html Justin_Barnett_Resume.pdf "$tmp"/
-cp -R assets "$tmp"/
+cp index.html benchmarks.html writing.html rss.xml "$tmp"/
+cp -R assets data "$tmp"/
+if compgen -G "writing/*.html" > /dev/null; then mkdir -p "$tmp/writing" && cp writing/*.html "$tmp/writing/"; fi
 wrangler pages deploy "$tmp" --project-name justinpbarnett --branch main --commit-dirty=true
-```
-
-After deploying, verify:
-
-```bash
-curl -I https://justinpbarnett.com/work.html
-curl -I https://justinpbarnett.com/Justin_Barnett_Resume.pdf
 ```

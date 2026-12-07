@@ -1,0 +1,111 @@
+{
+  "updated": "2026-12-06",
+  "hardware": "NVIDIA RTX 3090 (24 GB VRAM)",
+  "suite": "12 SWE-bench Verified tasks",
+  "protocol": {
+    "workers": 4,
+    "timeout_cap_s": 720,
+    "weights": "neutral",
+    "api_cost_usd": 0
+  },
+  "runs": [
+    {
+      "id": "2026-12-06-strata-ud-iq4-xs",
+      "date": "2026-12-06",
+      "featured": true,
+      "badge": "Best wall time",
+      "model": "Qwen4-35B",
+      "quant": "UD-IQ4_XS",
+      "kv_cache": "32K q4_0",
+      "runtime": "Strata",
+      "harness": "Local SWE harness",
+      "passed": 10,
+      "total": 12,
+      "pass_rate_pct": 83.3,
+      "median_wall_s": 267,
+      "total_task_wall_s": 3386,
+      "batch_wall_min": 17.5,
+      "median_tokens_k": 380,
+      "cache_hit_pct": 91.0,
+      "timeouts": 0,
+      "tok_s_4slot": null,
+      "api_cost_usd": 0,
+      "x_url": "https://x.com/justinpbarnett/status/2129734945044156872",
+      "x_label": "3-way A/B follow-up",
+      "note": "Matched 10/12 on the same 4-bit weights, cut timeouts to 0, and finished 15% faster end-to-end (17.5m 4-worker batch wall)."
+    },
+    {
+      "id": "2026-12-06-llamacpp-ud-iq4-xs",
+      "date": "2026-12-06",
+      "featured": true,
+      "badge": "4-bit baseline",
+      "model": "Qwen4-35B",
+      "quant": "UD-IQ4_XS",
+      "kv_cache": "32K q4_0",
+      "runtime": "llama.cpp",
+      "harness": "Local SWE harness",
+      "passed": 10,
+      "total": 12,
+      "pass_rate_pct": 83.3,
+      "median_wall_s": 278,
+      "total_task_wall_s": 3992,
+      "batch_wall_min": null,
+      "median_tokens_k": 365,
+      "cache_hit_pct": 95.7,
+      "timeouts": 1,
+      "tok_s_4slot": 275,
+      "api_cost_usd": 0,
+      "x_url": "https://x.com/justinpbarnett/status/2129716959717556254",
+      "x_label": "Initial A/B post",
+      "note": "Highest prefix cache hit (95.7%) and lowest median token burn (365K/task) across all three runs."
+    },
+    {
+      "id": "2026-12-06-strata-iq3-xxs",
+      "date": "2026-12-06",
+      "featured": true,
+      "badge": "3-bit control",
+      "model": "Qwen4-35B",
+      "quant": "GSQ-RCO-IQ3_XXS",
+      "kv_cache": "32K q4_0",
+      "runtime": "Strata",
+      "harness": "Local SWE harness",
+      "passed": 9,
+      "total": 12,
+      "pass_rate_pct": 75.0,
+      "median_wall_s": 341,
+      "total_task_wall_s": 4439,
+      "batch_wall_min": null,
+      "median_tokens_k": 523,
+      "cache_hit_pct": 93.0,
+      "timeouts": 3,
+      "tok_s_4slot": 372,
+      "api_cost_usd": 0,
+      "x_url": "https://x.com/justinpbarnett/status/2129716959717556254",
+      "x_label": "Initial A/B post",
+      "note": "1.35x faster raw tok/s (372 vs 275) and 4.4 GB less VRAM, but 3-bit quant burned +43% more tokens per task and finished 23% slower."
+    }
+  ],
+  "field_notes": [
+    {
+      "date": "2026-12-07",
+      "title": "Why one-size-fits-all harnesses break on 24 GB local models",
+      "summary": "Frontier cloud models want a cage removed; 24 GB local models need tight KV-cache budgets, strict tool schemas, and real test gates.",
+      "url": "https://x.com/justinpbarnett/status/2129920517066928526",
+      "platform": "X"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "3-way controlled 3090 A/B: Strata + 4-bit UD-IQ4_XS",
+      "summary": "Keeping 4-bit weights kept Strata's engine speedup without 3-bit token bloat: 10/12 solved, 0 timeouts, 15% faster total wall.",
+      "url": "https://x.com/justinpbarnett/status/2129734945044156872",
+      "platform": "X"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Why faster tok/s still finished 23% slower on an RTX 3090",
+      "summary": "On 12 SWE-bench Verified tasks, +43% token bloat from 3-bit weights wiped out a 1.35x raw throughput speedup.",
+      "url": "https://x.com/justinpbarnett/status/2129716959717556254",
+      "platform": "X"
+    }
+  ]
+}

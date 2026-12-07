@@ -13,17 +13,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Run site hygiene audit
+      - name: Sync static benchmark and writing fragments
+        run: node scripts/build.mjs
+
+      - name: Run OPSEC and site hygiene audit
         run: node scripts/audit-site.mjs
 
       - name: Prepare deploy directory
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp index.html contact.html work.html resume.html Justin_Barnett_Resume.pdf dist/
+          cp index.html benchmarks.html writing.html rss.xml dist/
           [ -f robots.txt ] && cp robots.txt dist/
           [ -f sitemap.xml ] && cp sitemap.xml dist/
-          cp -R assets dist/
+          cp -R assets data dist/
+          if compgen -G "writing/*.html" > /dev/null; then
+            mkdir -p dist/writing
+            cp writing/*.html dist/writing/
+          fi
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

@@ -4,27 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0C0E10" />
-    <title>Justin Barnett - Software Engineer &amp; Consultant</title>
+    <title>Justin Barnett - Open-Source Local Model Harnesses</title>
     <meta
       name="description"
-      content="Full-stack software engineer and former consultant building Rock RMS systems, C#/.NET and SQL Server apps, and practical developer tools."
+      content="Building open-source harnesses for local models. Real 3090 benchmarks, deterministic evals, zero hype."
     />
     <link rel="canonical" href="https://justinpbarnett.com/" />
-    <meta property="og:title" content="Justin Barnett - Software Engineer &amp; Consultant" />
-    <meta property="og:description" content="Full-stack software engineer and former consultant building Rock RMS systems, C#/.NET and SQL Server apps, and practical developer tools." />
+    <meta property="og:title" content="Justin Barnett - Open-Source Local Model Harnesses" />
+    <meta
+      property="og:description"
+      content="Building open-source harnesses for local models. Real 3090 benchmarks, deterministic evals, zero hype."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://justinpbarnett.com/" />
-    <meta property="og:image" content="https://justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
-    <meta property="og:logo" content="https://justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
-    <meta property="og:image:width" content="600" />
-    <meta property="og:image:height" content="600" />
-    <meta property="og:image:alt" content="Justin Barnett headshot" />
+    <meta property="og:image" content="https://justinpbarnett.com/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Justin Barnett — Better harnesses for local AI on a 24 GB RTX 3090"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Justin Barnett - Software Engineer &amp; Consultant" />
-    <meta name="twitter:description" content="Full-stack software engineer and former consultant building Rock RMS systems, C#/.NET and SQL Server apps, and practical developer tools." />
-    <meta name="twitter:image" content="https://justinpbarnett.com/assets/justin-barnett-headshot-social-media-v2.jpg" />
+    <meta name="twitter:title" content="Justin Barnett - Open-Source Local Model Harnesses" />
+    <meta
+      name="twitter:description"
+      content="Building open-source harnesses for local models. Real 3090 benchmarks, deterministic evals, zero hype."
+    />
+    <meta name="twitter:image" content="https://justinpbarnett.com/assets/og-card.png" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Justin Barnett RSS" href="rss.xml" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -40,23 +50,22 @@
             </svg>
             <span class="wordmark">JUSTIN BARNETT</span>
           </a>
-          <span class="hair" aria-hidden="true"></span>
-          <span class="console">ENGINEER</span>
         </div>
 
         <nav class="tabs" aria-label="Primary">
-          <a href="index.html" class="tab" aria-current="page">About</a>
-          <a href="work.html" class="tab">Work</a>
-          <a href="contact.html" class="tab">Contact</a>
+          <a href="index.html" class="tab" aria-current="page">Home</a>
+          <a href="benchmarks.html" class="tab">Benchmarks</a>
+          <a href="writing.html" class="tab">Writing</a>
         </nav>
 
         <div class="utils">
           <a
-            href="Justin_Barnett_Resume.pdf"
+            href="https://x.com/justinpbarnett"
+            target="_blank"
+            rel="noopener noreferrer"
             class="btn primary"
-            download
-            title="Download one-page PDF resume"
-            >Resume PDF</a
+            title="Follow @JustinPBarnett on X"
+            >@JustinPBarnett</a
           >
         </div>
       </div>
@@ -64,86 +73,323 @@
 
     <main id="content">
       <div class="stack">
-        <section class="panel brk" aria-labelledby="hero-title">
+        <section class="panel brk dot-lattice" aria-labelledby="hero-title">
           <div class="ph">
-            <div class="pt">About</div>
+            <div class="pt">
+              Local Harness Lab
+              <span class="sect">RTX 3090 &middot; 24 GB VRAM &middot; $0.00 API</span>
+            </div>
+            <div class="tools">
+              <a href="benchmarks.html" class="btn">Bench Ledger &rarr;</a>
+            </div>
           </div>
 
-          <div class="hero">
-            <h1 id="hero-title">Software Engineer &amp; Consultant</h1>
-            <p class="subtitle">
-              Building Rock RMS systems, C#/.NET apps, and practical tools for ministry and business teams.
-            </p>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="dot-mark">
+                <svg width="118" height="36" viewBox="0 0 118 36" aria-label="24GB" role="img">
+                  <g fill="#E5A93C">
+                    <circle cx="7.7" cy="2.6" r="1.8" /><circle cx="12.8" cy="2.6" r="1.8" /><circle cx="17.9" cy="2.6" r="1.8" />
+                    <circle cx="2.6" cy="7.7" r="1.8" /><circle cx="23.0" cy="7.7" r="1.8" />
+                    <circle cx="23.0" cy="12.8" r="1.8" />
+                    <circle cx="12.8" cy="17.9" r="1.8" /><circle cx="17.9" cy="17.9" r="1.8" />
+                    <circle cx="7.7" cy="23.0" r="1.8" />
+                    <circle cx="2.6" cy="28.1" r="1.8" />
+                    <circle cx="2.6" cy="33.2" r="1.8" /><circle cx="7.7" cy="33.2" r="1.8" /><circle cx="12.8" cy="33.2" r="1.8" /><circle cx="17.9" cy="33.2" r="1.8" /><circle cx="23.0" cy="33.2" r="1.8" />
+                    <circle cx="48.5" cy="2.6" r="1.8" />
+                    <circle cx="43.4" cy="7.7" r="1.8" /><circle cx="48.5" cy="7.7" r="1.8" />
+                    <circle cx="38.3" cy="12.8" r="1.8" /><circle cx="48.5" cy="12.8" r="1.8" />
+                    <circle cx="33.2" cy="17.9" r="1.8" /><circle cx="48.5" cy="17.9" r="1.8" />
+                    <circle cx="33.2" cy="23.0" r="1.8" /><circle cx="38.3" cy="23.0" r="1.8" /><circle cx="43.4" cy="23.0" r="1.8" /><circle cx="48.5" cy="23.0" r="1.8" /><circle cx="53.6" cy="23.0" r="1.8" />
+                    <circle cx="48.5" cy="28.1" r="1.8" />
+                    <circle cx="48.5" cy="33.2" r="1.8" />
+                    <circle cx="68.9" cy="2.6" r="1.8" /><circle cx="74.0" cy="2.6" r="1.8" /><circle cx="79.1" cy="2.6" r="1.8" />
+                    <circle cx="63.8" cy="7.7" r="1.8" /><circle cx="84.2" cy="7.7" r="1.8" />
+                    <circle cx="63.8" cy="12.8" r="1.8" />
+                    <circle cx="63.8" cy="17.9" r="1.8" /><circle cx="79.1" cy="17.9" r="1.8" /><circle cx="84.2" cy="17.9" r="1.8" />
+                    <circle cx="63.8" cy="23.0" r="1.8" /><circle cx="84.2" cy="23.0" r="1.8" />
+                    <circle cx="63.8" cy="28.1" r="1.8" /><circle cx="84.2" cy="28.1" r="1.8" />
+                    <circle cx="68.9" cy="33.2" r="1.8" /><circle cx="74.0" cy="33.2" r="1.8" /><circle cx="79.1" cy="33.2" r="1.8" />
+                    <circle cx="94.4" cy="2.6" r="1.8" /><circle cx="99.5" cy="2.6" r="1.8" /><circle cx="104.6" cy="2.6" r="1.8" /><circle cx="109.7" cy="2.6" r="1.8" />
+                    <circle cx="94.4" cy="7.7" r="1.8" /><circle cx="114.8" cy="7.7" r="1.8" />
+                    <circle cx="94.4" cy="12.8" r="1.8" /><circle cx="114.8" cy="12.8" r="1.8" />
+                    <circle cx="94.4" cy="17.9" r="1.8" /><circle cx="99.5" cy="17.9" r="1.8" /><circle cx="104.6" cy="17.9" r="1.8" /><circle cx="109.7" cy="17.9" r="1.8" />
+                    <circle cx="94.4" cy="23.0" r="1.8" /><circle cx="114.8" cy="23.0" r="1.8" />
+                    <circle cx="94.4" cy="28.1" r="1.8" /><circle cx="114.8" cy="28.1" r="1.8" />
+                    <circle cx="94.4" cy="33.2" r="1.8" /><circle cx="99.5" cy="33.2" r="1.8" /><circle cx="104.6" cy="33.2" r="1.8" /><circle cx="109.7" cy="33.2" r="1.8" />
+                  </g>
+                </svg>
+                <span class="kicker">Open-Source Harness Work</span>
+              </div>
+
+              <h1 id="hero-title">Better harnesses for local AI<span class="accent-period">.</span></h1>
+
+              <p class="subtitle">
+                Building open-source harnesses for local models. Real 3090 benchmarks, deterministic
+                evals, zero hype.
+              </p>
+
+              <div class="dot-rule" aria-hidden="true"></div>
+
+              <div class="hero-actions">
+                <a
+                  href="https://x.com/justinpbarnett"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn primary"
+                  >X / @JustinPBarnett &nearr;</a
+                >
+                <a
+                  href="https://github.com/justinpbarnett"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn"
+                  >GitHub &nearr;</a
+                >
+                <a
+                  href="https://youtube.com/@JustinPBarnett"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn"
+                  >YouTube &nearr;</a
+                >
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <img
+                src="assets/rtx-halftone.svg"
+                alt="Halftone RTX 3090 GPU diagram"
+                width="360"
+                height="270"
+              />
+              <div class="hero-visual-cap">
+                <span>Qwen4-35B &middot; SWE-bench</span>
+                <strong>10/12 &middot; $0.00</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="bench-heading">
+          <div class="ph">
+            <h2 class="pt" id="bench-heading">
+              Featured 3090 Bench Snapshot
+              <span class="sect">12 SWE-bench Verified tasks &middot; 4 workers &middot; 720s cap</span>
+            </h2>
+            <div class="tools">
+              <a href="benchmarks.html" class="btn">Full Ledger &rarr;</a>
+            </div>
+          </div>
+
+          <div class="bench-list" data-bench-mount="featured">
+            <!-- bench-featured:start -->
+            <article class="bench-row">
+              <div class="bench-id">
+                <div class="bench-stack">
+                  <span class="bench-runtime">Strata</span>
+                  <span class="bench-quant">UD-IQ4_XS</span>
+                  <span class="bench-badge is-primary">Best wall time</span>
+                </div>
+                <div class="bench-sub">Qwen4-35B &middot; 32K q4_0 KV &middot; 0 timeouts</div>
+              </div>
+              <div class="bench-pass">
+                <div class="bench-pass-top">
+                  <span class="bench-num is-best">10/12</span>
+                  <span class="sect">83.3%</span>
+                </div>
+                <span class="dot-strip" role="img" aria-label="10 of 12 passed"><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span></span>
+              </div>
+              <div class="bench-metric">
+                <span class="bench-metric-label">Median wall</span>
+                <span class="bench-metric-val">267s</span>
+              </div>
+              <div class="bench-metric">
+                <span class="bench-metric-label">Tokens / task</span>
+                <span class="bench-metric-val">380K</span>
+              </div>
+              <a href="https://x.com/justinpbarnett/status/2129734945044156872" target="_blank" rel="noopener noreferrer" class="bench-link">X run &nearr;</a>
+            </article>
+            <article class="bench-row">
+              <div class="bench-id">
+                <div class="bench-stack">
+                  <span class="bench-runtime">llama.cpp</span>
+                  <span class="bench-quant">UD-IQ4_XS</span>
+                  <span class="bench-badge">4-bit baseline</span>
+                </div>
+                <div class="bench-sub">Qwen4-35B &middot; 32K q4_0 KV &middot; 1 timeout</div>
+              </div>
+              <div class="bench-pass">
+                <div class="bench-pass-top">
+                  <span class="bench-num">10/12</span>
+                  <span class="sect">83.3%</span>
+                </div>
+                <span class="dot-strip" role="img" aria-label="10 of 12 passed"><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span></span>
+              </div>
+              <div class="bench-metric">
+                <span class="bench-metric-label">Median wall</span>
+                <span class="bench-metric-val">278s</span>
+              </div>
+              <div class="bench-metric">
+                <span class="bench-metric-label">Tokens / task</span>
+                <span class="bench-metric-val">365K</span>
+              </div>
+              <a href="https://x.com/justinpbarnett/status/2129716959717556254" target="_blank" rel="noopener noreferrer" class="bench-link">X run &nearr;</a>
+            </article>
+            <article class="bench-row">
+              <div class="bench-id">
+                <div class="bench-stack">
+                  <span class="bench-runtime">Strata</span>
+                  <span class="bench-quant">GSQ-RCO-IQ3_XXS</span>
+                  <span class="bench-badge">3-bit control</span>
+                </div>
+                <div class="bench-sub">Qwen4-35B &middot; 32K q4_0 KV &middot; 3 timeouts</div>
+              </div>
+              <div class="bench-pass">
+                <div class="bench-pass-top">
+                  <span class="bench-num">9/12</span>
+                  <span class="sect">75.0%</span>
+                </div>
+                <span class="dot-strip" role="img" aria-label="9 of 12 passed"><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span></span>
+              </div>
+              <div class="bench-metric">
+                <span class="bench-metric-label">Median wall</span>
+                <span class="bench-metric-val">341s</span>
+              </div>
+              <div class="bench-metric">
+                <span class="bench-metric-label">Tokens / task</span>
+                <span class="bench-metric-val">523K</span>
+              </div>
+              <a href="https://x.com/justinpbarnett/status/2129716959717556254" target="_blank" rel="noopener noreferrer" class="bench-link">X run &nearr;</a>
+            </article>
+            <!-- bench-featured:end -->
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="work-heading">
+          <div class="ph">
+            <h2 class="pt" id="work-heading">
+              Selected Public Work
+              <span class="sect">Open-source harnesses &amp; developer tools</span>
+            </h2>
           </div>
 
           <div class="pb">
-            <div class="reading-sheet">
-              <article class="prose">
-                <h2>About Me</h2>
+            <div class="projects-grid">
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>MCP for Unity</h3>
+                  <span class="work-meta">Built &amp; sold</span>
+                </div>
                 <p>
-                  I'm a full-stack software engineer at
-                  <strong>Passion City Church</strong>, where I work alongside our Rock
-                  team on Rock RMS (v17 to v19), Obsidian (Vue 3), Lava, SQL Server
-                  tooling, CI/CD pipelines, and internal ministry apps.
+                  Built the original Model Context Protocol bridge giving coding agents structured
+                  tools inside the Unity Editor: scenes, assets, scripts, and console validation.
+                  Sold to Coplay, where it continues as an open-source repo with 16.5K+ stars.
                 </p>
+                <div class="tech-tags">
+                  <span class="chip">MCP</span>
+                  <span class="chip">C# / Unity</span>
+                  <span class="chip">Agent Tools</span>
+                </div>
+                <a
+                  href="https://github.com/CoplayDev/unity-mcp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                  >CoplayDev/unity-mcp &nearr;</a
+                >
+              </article>
+
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>justinpbarnett/ai</h3>
+                  <span class="work-meta">Open source</span>
+                </div>
                 <p>
-                  Before Passion, I spent 3.5 years on client-facing C#, ASP.NET, and
-                  SQL Server consulting teams at <strong>Improving</strong> (building
-                  systems for Assurant, Georgia Lottery, and Cloud 9), led remote C#
-                  teams at <strong>thinAiR</strong>, and co-founded
-                  <strong>Foundry</strong>. Outside of work, I built
-                  <strong>Keep</strong>, a volunteer pastoral care tool
-                  for my home church connected to Planning Center.
+                  My daily harness configs, reusable agent skills, and deterministic verification
+                  scripts for running tight coding loops across local and frontier models.
                 </p>
+                <div class="tech-tags">
+                  <span class="chip">Harnesses</span>
+                  <span class="chip">Agent Skills</span>
+                  <span class="chip">Verification</span>
+                </div>
+                <a
+                  href="https://github.com/justinpbarnett/ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                  >github.com/justinpbarnett/ai &nearr;</a
+                >
+              </article>
+
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>agtop</h3>
+                  <span class="work-meta">Open source</span>
+                </div>
                 <p>
-                  My background is hands-on across consulting, church technology,
-                  education, and practical AI tooling. The through line is simple: sit
-                  directly with non-technical teams, untangle messy operations, and ship
-                  well-documented software people actually use.
+                  A terminal UI for orchestrating, monitoring, and inspecting parallel AI agent
+                  coding runs without burying logs behind a browser dashboard.
                 </p>
+                <div class="tech-tags">
+                  <span class="chip">TUI</span>
+                  <span class="chip">Agent Loops</span>
+                  <span class="chip">Observability</span>
+                </div>
+                <a
+                  href="https://github.com/justinpbarnett/agtop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                  >github.com/justinpbarnett/agtop &nearr;</a
+                >
+              </article>
+
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>essai</h3>
+                  <span class="work-meta">Local harness</span>
+                </div>
+                <p>
+                  An empirical essay-writing harness built around Socratic outlines, verified
+                  first-party sources, blind multi-variant critique, and deterministic prose checks.
+                </p>
+                <div class="tech-tags">
+                  <span class="chip">Deterministic Evals</span>
+                  <span class="chip">Writing Harness</span>
+                  <span class="chip">Local-First</span>
+                </div>
               </article>
             </div>
           </div>
         </section>
 
-        <section class="panel" aria-labelledby="work-focus-heading">
+        <section class="panel" aria-labelledby="about-heading">
           <div class="ph">
-            <h2 class="pt" id="work-focus-heading">What I Work On</h2>
+            <h2 class="pt" id="about-heading">
+              About
+              <span class="sect">Atlanta, GA</span>
+            </h2>
           </div>
-          <div class="pb">
-            <ul class="focus-list">
-              <li>
-                <span class="focus-idx" aria-hidden="true">01</span>
-                <span>Rock RMS (v17 to v19), Obsidian (Vue 3 / TypeScript), Lava, and ASP.NET WebForms</span>
-              </li>
-              <li>
-                <span class="focus-idx" aria-hidden="true">02</span>
-                <span>C#, .NET, SQL Server (T-SQL), database migrations, and REST/OData APIs</span>
-              </li>
-              <li>
-                <span class="focus-idx" aria-hidden="true">03</span>
-                <span>CI/CD safety pipelines, internal ministry web apps, and technical runbooks</span>
-              </li>
-              <li>
-                <span class="focus-idx" aria-hidden="true">04</span>
-                <span>AI-assisted prototyping, automated verification, and developer training</span>
-              </li>
-            </ul>
-          </div>
-        </section>
 
-        <section class="panel" aria-labelledby="background-heading">
-          <div class="ph">
-            <h2 class="pt" id="background-heading">Background</h2>
-          </div>
           <div class="pb">
-            <div class="prose">
+            <div class="about-note">
               <p>
-                I hold a B.S. in Software Engineering (Minor in Computer Science) from
-                Kennesaw State University, taught as a VR bootcamp instructor at XR
-                Terra, and built a developer YouTube channel with ~43K subscribers and
-                3M+ views.
+                <strong>Own your tools.</strong> I build and test open-source agent harnesses on a
+                single 24 GB RTX 3090 so real coding work does not depend on cloud rent.
               </p>
+              <p>
+                Before focusing on local-model harness physics, I built and sold MCP for Unity,
+                contributed to open-source coding agents, and grew a developer YouTube channel to
+                ~43K subscribers and 3M+ views.
+              </p>
+              <div class="about-links">
+                <a href="https://x.com/justinpbarnett" target="_blank" rel="noopener noreferrer">X (@JustinPBarnett) &nearr;</a>
+                <a href="https://github.com/justinpbarnett" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                <a href="https://youtube.com/@JustinPBarnett" target="_blank" rel="noopener noreferrer">YouTube &nearr;</a>
+                <a href="mailto:barnett.justin.p@gmail.com">barnett.justin.p@gmail.com</a>
+              </div>
             </div>
           </div>
         </section>
@@ -152,7 +398,14 @@
 
     <footer class="site-footer">
       <div class="site-footer-in">
-        <p class="footer-copy">&copy; 2026 Justin Barnett. All rights reserved.</p>
+        <p class="footer-copy">&copy; 2026 Justin Barnett</p>
+        <div class="footer-links">
+          <a href="benchmarks.html">Benchmarks</a>
+          <a href="writing.html">Writing</a>
+          <a href="rss.xml">RSS</a>
+          <a href="https://x.com/justinpbarnett" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://github.com/justinpbarnett" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
     </footer>
   </body>

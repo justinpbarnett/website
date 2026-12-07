@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0C0E10" />
+    <title>3090 Benchmarks - Justin Barnett</title>
+    <meta
+      name="description"
+      content="Real RTX 3090 SWE-bench Verified runs comparing runtimes, quants, wall-clock time per solved task, token burn, and prefix cache hits."
+    />
+    <link rel="canonical" href="https://justinpbarnett.com/benchmarks.html" />
+    <meta property="og:title" content="3090 Benchmarks - Justin Barnett" />
+    <meta
+      property="og:description"
+      content="Real RTX 3090 SWE-bench Verified runs comparing runtimes, quants, wall-clock time per solved task, token burn, and prefix cache hits."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://justinpbarnett.com/benchmarks.html" />
+    <meta property="og:image" content="https://justinpbarnett.com/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Justin Barnett — Better harnesses for local AI on a 24 GB RTX 3090"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="3090 Benchmarks - Justin Barnett" />
+    <meta
+      name="twitter:description"
+      content="Real RTX 3090 SWE-bench Verified runs comparing runtimes, quants, wall-clock time per solved task, token burn, and prefix cache hits."
+    />
+    <meta name="twitter:image" content="https://justinpbarnett.com/assets/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Justin Barnett RSS" href="rss.xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="top">
+      <div class="top-in">
+        <div class="brand">
+          <a href="index.html" class="brand-link">
+            <svg class="emblem" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="emblem-frame" x="3.5" y="3" width="17" height="18" rx="1" fill="none" stroke-width="1.2" />
+              <path class="emblem-lines" d="M7.5 8h9M7.5 12h6.5" fill="none" stroke-width="1.1" />
+              <path class="emblem-accent" d="M7.5 16h9" fill="none" stroke-width="1.4" />
+            </svg>
+            <span class="wordmark">JUSTIN BARNETT</span>
+          </a>
+        </div>
+
+        <nav class="tabs" aria-label="Primary">
+          <a href="index.html" class="tab">Home</a>
+          <a href="benchmarks.html" class="tab" aria-current="page">Benchmarks</a>
+          <a href="writing.html" class="tab">Writing</a>
+        </nav>
+
+        <div class="utils">
+          <a
+            href="https://x.com/justinpbarnett"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn primary"
+            title="Follow @JustinPBarnett on X"
+            >@JustinPBarnett</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="stack">
+        <section class="panel brk dot-lattice" aria-labelledby="bench-page-title">
+          <div class="ph">
+            <div class="pt">
+              3090 Bench Ledger
+              <span class="sect">Driven by data/benchmarks.json</span>
+            </div>
+            <div class="tools">
+              <span class="copy-status" id="copy-bench-status" aria-live="polite"></span>
+              <button
+                type="button"
+                class="btn"
+                id="copy-bench-markdown"
+                title="Copy benchmark ledger as a Markdown table"
+              >
+                Copy Markdown
+              </button>
+              <a href="data/benchmarks.json" class="btn" title="View raw benchmark JSON">JSON</a>
+            </div>
+          </div>
+
+          <div class="hero">
+            <h1 id="bench-page-title">RTX 3090 Local Harness Benchmarks</h1>
+            <p class="subtitle">
+              Controlled SWE-bench Verified runs on a single 24 GB RTX 3090. Every entry logs
+              verified solve rate, median wall-clock per task, token burn, prefix cache hit rate,
+              and timeouts.
+            </p>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-cell">
+              <span class="stat-label">Hardware</span>
+              <span class="stat-val">RTX 3090 (24 GB)</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Best Verified Pass</span>
+              <span class="stat-val is-amber">10/12 (83.3%)</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Fastest Median</span>
+              <span class="stat-val">267s / task</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">API Cost</span>
+              <span class="stat-val">$0.00</span>
+            </div>
+          </div>
+
+          <div class="pb">
+            <div class="ledger-grid" data-bench-mount="ledger">
+            <!-- bench-ledger:start -->
+            <article class="ledger-card">
+              <div class="ledger-head">
+                <div class="ledger-title-group">
+                  <h3>Strata + UD-IQ4_XS</h3>
+                  <span class="chip">Qwen4-35B</span>
+                  <span class="chip">32K q4_0 KV</span>
+                  <span class="bench-badge is-primary">Best wall time</span>
+                </div>
+                <span class="bench-date">2026-12-06</span>
+              </div>
+              <div class="bench-pass">
+                <div class="bench-pass-top">
+                  <span class="bench-num is-best">10/12 verified (83.3%)</span>
+                  <span class="sect">17.5m batch wall</span>
+                </div>
+                <span class="dot-strip" role="img" aria-label="10 of 12 passed"><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-on"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span></span>
+              </div>
+              <div class="ledger-metrics">
+                <div class="ledger-kv">
+                  <span class="ledger-k">Median wall</span>
+                  <span class="ledger-v is-amber">267s</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Total wall</span>
+                  <span class="ledger-v">3,386s sum</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Median tokens</span>
+                  <span class="ledger-v">380K</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Prefix cache</span>
+                  <span class="ledger-v">91.0%</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Timeouts</span>
+                  <span class="ledger-v is-green">0</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">API cost</span>
+                  <span class="ledger-v">$0.00</span>
+                </div>
+              </div>
+              <div class="ledger-foot">
+                <p class="ledger-note">Matched 10/12 on the same 4-bit weights, cut timeouts to 0, and finished 15% faster end-to-end (17.5m 4-worker batch wall).</p>
+                <a href="https://x.com/justinpbarnett/status/2129734945044156872" target="_blank" rel="noopener noreferrer" class="bench-link">3-way A/B follow-up &nearr;</a>
+              </div>
+            </article>
+            <article class="ledger-card">
+              <div class="ledger-head">
+                <div class="ledger-title-group">
+                  <h3>llama.cpp + UD-IQ4_XS</h3>
+                  <span class="chip">Qwen4-35B</span>
+                  <span class="chip">32K q4_0 KV</span>
+                  <span class="bench-badge">4-bit baseline</span>
+                </div>
+                <span class="bench-date">2026-12-06</span>
+              </div>
+              <div class="bench-pass">
+                <div class="bench-pass-top">
+                  <span class="bench-num">10/12 verified (83.3%)</span>
+                  <span class="sect">275 tok/s (4-slot)</span>
+                </div>
+                <span class="dot-strip" role="img" aria-label="10 of 12 passed"><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span></span>
+              </div>
+              <div class="ledger-metrics">
+                <div class="ledger-kv">
+                  <span class="ledger-k">Median wall</span>
+                  <span class="ledger-v">278s</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Total wall</span>
+                  <span class="ledger-v">3,992s sum</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Median tokens</span>
+                  <span class="ledger-v">365K</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Prefix cache</span>
+                  <span class="ledger-v">95.7%</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Timeouts</span>
+                  <span class="ledger-v">1</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">API cost</span>
+                  <span class="ledger-v">$0.00</span>
+                </div>
+              </div>
+              <div class="ledger-foot">
+                <p class="ledger-note">Highest prefix cache hit (95.7%) and lowest median token burn (365K/task) across all three runs.</p>
+                <a href="https://x.com/justinpbarnett/status/2129716959717556254" target="_blank" rel="noopener noreferrer" class="bench-link">Initial A/B post &nearr;</a>
+              </div>
+            </article>
+            <article class="ledger-card">
+              <div class="ledger-head">
+                <div class="ledger-title-group">
+                  <h3>Strata + GSQ-RCO-IQ3_XXS</h3>
+                  <span class="chip">Qwen4-35B</span>
+                  <span class="chip">32K q4_0 KV</span>
+                  <span class="bench-badge">3-bit control</span>
+                </div>
+                <span class="bench-date">2026-12-06</span>
+              </div>
+              <div class="bench-pass">
+                <div class="bench-pass-top">
+                  <span class="bench-num">9/12 verified (75.0%)</span>
+                  <span class="sect">372 tok/s (4-slot)</span>
+                </div>
+                <span class="dot-strip" role="img" aria-label="9 of 12 passed"><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-on-muted"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span><span class="dot-pip is-off"></span></span>
+              </div>
+              <div class="ledger-metrics">
+                <div class="ledger-kv">
+                  <span class="ledger-k">Median wall</span>
+                  <span class="ledger-v">341s</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Total wall</span>
+                  <span class="ledger-v">4,439s sum</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Median tokens</span>
+                  <span class="ledger-v">523K</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Prefix cache</span>
+                  <span class="ledger-v">93.0%</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">Timeouts</span>
+                  <span class="ledger-v is-red">3</span>
+                </div>
+                <div class="ledger-kv">
+                  <span class="ledger-k">API cost</span>
+                  <span class="ledger-v">$0.00</span>
+                </div>
+              </div>
+              <div class="ledger-foot">
+                <p class="ledger-note">1.35x faster raw tok/s (372 vs 275) and 4.4 GB less VRAM, but 3-bit quant burned +43% more tokens per task and finished 23% slower.</p>
+                <a href="https://x.com/justinpbarnett/status/2129716959717556254" target="_blank" rel="noopener noreferrer" class="bench-link">Initial A/B post &nearr;</a>
+              </div>
+            </article>
+            <!-- bench-ledger:end -->
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="method-heading">
+          <div class="ph">
+            <h2 class="pt" id="method-heading">
+              Methodology
+              <span class="sect">How every run is measured</span>
+            </h2>
+          </div>
+
+          <div class="pb">
+            <ul class="method-list">
+              <li>
+                <span class="method-idx" aria-hidden="true">01</span>
+                <span>
+                  <strong>Time per solved task beats raw tok/s.</strong> A 3-bit quant ran 1.35x
+                  faster in tokens per second (372 vs 275 tok/s) and still finished 23% slower
+                  because it burned 43% more tokens per task. Measure four numbers before swapping a
+                  local stack: verified solve rate, median wall-clock per task, median tokens per
+                  task, and prefix cache hit %.
+                </span>
+              </li>
+              <li>
+                <span class="method-idx" aria-hidden="true">02</span>
+                <span>
+                  <strong>Fixed controlled slice.</strong> Runs hold the task set (12 SWE-bench
+                  Verified tasks), worker concurrency (4 workers), neutral weights, and hard timeout
+                  cap (720s) constant so engine and quant deltas stay apples-to-apples.
+                </span>
+              </li>
+              <li>
+                <span class="method-idx" aria-hidden="true">03</span>
+                <span>
+                  <strong>Exact hardware and KV logging.</strong> Every row records the GPU (24 GB
+                  RTX 3090), exact model weight quant (e.g. UD-IQ4_XS vs GSQ-RCO-IQ3_XXS), KV cache
+                  precision (32K q4_0), and links back to the public run log.
+                </span>
+              </li>
+              <li>
+                <span class="method-idx" aria-hidden="true">04</span>
+                <span>
+                  <strong>Deterministic test gates, zero cherry-picking.</strong> A task only counts
+                  as solved when the official test suite passes cleanly under the cap. Timeouts and
+                  regressions stay in the ledger.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-in">
+        <p class="footer-copy">&copy; 2026 Justin Barnett</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="writing.html">Writing</a>
+          <a href="rss.xml">RSS</a>
+          <a href="https://x.com/justinpbarnett" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://github.com/justinpbarnett" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
