@@ -16,7 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 const SITE_URL = "https://justinpbarnett.com";
 const BIO =
-  "Building open-source harnesses for local models. Real 3090 benchmarks, deterministic evals, zero hype.";
+  "Software engineer working on AI security, verification tooling, and production AppSec. Incoming MSCS at Georgia Tech.";
 
 const escHtml = (value) =>
   String(value ?? "")
@@ -239,7 +239,7 @@ function renderPostPage(post) {
     <meta property="og:image" content="${SITE_URL}/assets/og-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Justin Barnett: Better harnesses for local AI on a 24 GB RTX 3090" />
+    <meta property="og:image:alt" content="Justin Barnett: AI security, verification tooling, and local agent evals" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escHtml(post.title)} - Justin Barnett" />
     <meta name="twitter:description" content="${escHtml(post.summary)}" />
@@ -348,8 +348,8 @@ function loadPublishedPosts() {
 function renderEssaysBlock(posts) {
   if (posts.length === 0) {
     return `            <div class="empty-callout">
-              <h2>First flagship piece landing soon</h2>
-              <p>Long-form essays and X Article mirrors live here as they ship, starting with local-model harness physics on a 24 GB RTX 3090. Subscribe via <a href="rss.xml">RSS</a> or follow <a href="https://x.com/justinpbarnett" target="_blank" rel="noopener noreferrer">@JustinPBarnett</a> for release notes.</p>
+              <h2>First essay landing soon</h2>
+              <p>Long-form essays and X Article mirrors live here as they ship, covering deterministic verification, application security, and local coding-agent evals. Subscribe via <a href="rss.xml">RSS</a> or follow <a href="https://x.com/justinpbarnett" target="_blank" rel="noopener noreferrer">@JustinPBarnett</a> for updates.</p>
             </div>`;
   }
   return `            <div class="notes-list">

@@ -603,7 +603,7 @@ function runSelfTests(sourceRoot) {
       expect: /PROSE \[index\.html:\d+\]: matched forbidden em-dash/,
       mutate: (dir) => {
         const p = path.join(dir, "index.html");
-        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("zero hype.", "zero \u2014 hype."));
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("Incoming MSCS at Georgia Tech.", "Incoming \u2014 MSCS at Georgia Tech."));
       },
     },
     {
@@ -611,7 +611,7 @@ function runSelfTests(sourceRoot) {
       expect: /PROSE \[index\.html:\d+\]: matched forbidden em-dash/,
       mutate: (dir) => {
         const p = path.join(dir, "index.html");
-        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("zero hype.", "zero &mdash; hype."));
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("Incoming MSCS at Georgia Tech.", "Incoming &mdash; MSCS at Georgia Tech."));
       },
     },
     {
@@ -629,7 +629,7 @@ function runSelfTests(sourceRoot) {
         const p = path.join(dir, "index.html");
         fs.writeFileSync(
           p,
-          fs.readFileSync(p, "utf8").replace("zero hype.", "not just fast but reliable."),
+          fs.readFileSync(p, "utf8").replace("Incoming MSCS at Georgia Tech.", "not just fast but reliable."),
         );
       },
     },
@@ -638,7 +638,7 @@ function runSelfTests(sourceRoot) {
       expect: /PROSE \[index\.html:\d+\]: matched forbidden decorative emoji/,
       mutate: (dir) => {
         const p = path.join(dir, "index.html");
-        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("zero hype.", "zero hype \ud83d\ude80."));
+        fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("Incoming MSCS at Georgia Tech.", "Incoming MSCS \ud83d\ude80."));
       },
     },
     {
